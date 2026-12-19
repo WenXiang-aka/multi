@@ -1,0 +1,27 @@
+﻿<wpfcontrollibrary:MUserControl  xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                                 x:Class="Mars.SP.Machine.StationsDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.Machine"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <GroupBox Header="站列表"  Grid.Row="3">
+            <ListBox Style="{StaticResource MaterialDesignChoiceChipPrimaryListBox}"  Name="SationListItemSelected"
+                 ItemsSource="{Binding Stations}" DisplayMemberPath=" DisplayName" SelectedItem="{Binding Station}" SelectedIndex="-1" >
+                <ListBox.ContextMenu >
+                    <ContextMenu Visibility="{Binding AdministratorUser, Converter= {StaticResource UserLevel2Visible }}">
+                        <MenuItem x:Name="AddStationMenuItem"  Header="添加" Click="AddStationMenuItem_Click"/>
+                        <MenuItem x:Name="DeleteStationMenuItem" Header="删除" Click="DeleteStationMenuItem_Click"/>
+                        <MenuItem x:Name="StationConfigMenuItem" Header="配置" Click="StationConfigMenuItem_Click"/>
+                        <MenuItem x:Name="StationImportMenuItem" Header="导入" Click="StationImportMenuItem_Click"/>
+                        <!--<MenuItem x:Name="StationExportMenuItem" Header="导出" Click="StationExportMenuItem_Click"/>-->
+                    </ContextMenu>
+                </ListBox.ContextMenu>
+            </ListBox>
+
+        </GroupBox>
+    </Grid>
+</wpfcontrollibrary:MUserControl>

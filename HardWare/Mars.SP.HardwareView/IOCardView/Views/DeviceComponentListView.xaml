@@ -1,0 +1,60 @@
+﻿<UserControl x:Class="Mars.SP.HardwareView.IOCardView.Views.DeviceComponentListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView.IOCardView.Views" 
+             xmlns:ioCardView="clr-namespace:Mars.SP.HardwareView.IOCardView"
+             xmlns:motioncard="clr-namespace:Mars.SP.HardwareView.MotionCard" 
+             xmlns:hardwareView="clr-namespace:Mars.SP.HardwareView"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="200">
+    <UserControl.Resources>
+        <DataTemplate x:Key="DigitInputTemplate">
+            <ioCardView:DIDemoView DigitInput="{Binding}" />
+        </DataTemplate>
+        <DataTemplate x:Key="DigitOutputTemplate">
+            <ioCardView:DODemoView DigitOutput="{Binding}" />
+        </DataTemplate>
+        <DataTemplate x:Key="AIDemoViewTemplate">
+            <ioCardView:AIDemoView AnalogInput="{Binding}" />
+        </DataTemplate>
+        <DataTemplate x:Key="AODemoViewTemplate">
+            <ioCardView:AODemoView AnalogOutput="{Binding}" />
+        </DataTemplate>
+        <DataTemplate x:Key="AxisDemoViewTemplate">
+            <motioncard:AxisDemoView Axis="{Binding}" />
+        </DataTemplate>
+        <DataTemplate x:Key="GripperDemoViewTemplate">
+            <hardwareView:GripperDemoView  ServoGripperBase="{Binding}" />
+        </DataTemplate>
+        <hardwareView:DeviceComponentViewTypeTemplateSelector
+            x:Key="DeviceComponentViewTypeTemplateSelector"
+            AnalogInputTemplate="{StaticResource AIDemoViewTemplate}"
+            AnalogOutputTemplate="{StaticResource AODemoViewTemplate}"
+            AxisTemplate="{StaticResource AxisDemoViewTemplate}"
+            DigitInputTemplate="{StaticResource DigitInputTemplate}"
+            DigitOutputTemplate="{StaticResource DigitOutputTemplate}"
+            GripperTemplate="{StaticResource GripperDemoViewTemplate}"/>
+    </UserControl.Resources>
+    <Grid >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <ItemsControl ItemsSource="{Binding IOBasesCollection, RelativeSource={RelativeSource AncestorType=UserControl}}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <ContentControl  Content="{Binding}"  ContentTemplateSelector="{StaticResource  DeviceComponentViewTypeTemplateSelector }" ></ContentControl>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</UserControl>

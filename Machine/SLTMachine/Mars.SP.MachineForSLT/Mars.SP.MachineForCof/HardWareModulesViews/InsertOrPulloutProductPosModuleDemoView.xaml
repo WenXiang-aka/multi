@@ -1,0 +1,22 @@
+﻿<local:InsertOrPulloutProductPosModuleView x:Class="Mars.SP.MachineForSLT.InsertOrPulloutProductPosModuleDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.MachineForSLT" xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView" xmlns:machine="clr-namespace:Mars.SP.Machine;assembly=Mars.SP.Machine"
+                                           mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <ScrollViewer MaxHeight="650" VerticalScrollBarVisibility="Auto">
+        <Grid  DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl} }">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <hardwareview:AxisPosCollectionListView Grid.Row="0" Margin="5" AxisPosCollectionList="{Binding AxisPosCollectionList}" 
+                                         Visibility="{Binding AxisPosCollectionList, Converter={StaticResource Object2VisibilityConverter}}"/>
+            <machine:ModuleBaseWithCommandDemoView Grid.Row="3" Margin="5" Module="{Binding }"></machine:ModuleBaseWithCommandDemoView>
+        </Grid>
+    </ScrollViewer>
+</local:InsertOrPulloutProductPosModuleView>

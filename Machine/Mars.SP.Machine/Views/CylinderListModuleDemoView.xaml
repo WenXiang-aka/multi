@@ -1,0 +1,67 @@
+﻿<local:CylinderListModuleView x:Class="Mars.SP.Machine.CylinderListModuleDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.Machine" xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                              mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" x:Name="uc">
+    <Grid DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl} }">
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel>
+            <Button x:Name="RefreshCylinderSequenceItemList" Content="重新生成" Click="RefreshCylinderSequenceItemList_Click"></Button>
+            <DataGrid ItemsSource="{Binding CylinderSequenceItemList}"  SelectedItem="{Binding CurrentCylinderSequenceItem}" Margin="3" AutoGenerateColumns="false"  SelectionMode="Single"
+                      CanUserSortColumns="False"  CanUserAddRows="False" SelectionUnit="FullRow" >
+                <DataGrid.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="伸出" Click="StretchMenuItem_Click"></MenuItem>
+                        <MenuItem Header="缩回" Click="RetractMenuItem_Click"></MenuItem>
+                    </ContextMenu>
+                </DataGrid.ContextMenu>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="名称" Binding="{Binding CylinderModule.DisplayName ,Mode=OneWay}" IsReadOnly="True" Width="120"/>
+                    <DataGridTemplateColumn Header="伸出顺序">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <wpfcontrollibrary:MyNumericUpDown Value="{Binding StretchSequenceNumber,  UpdateSourceTrigger=PropertyChanged}" DecimalPlaces="0" Minimum="0" Maximum="9999"></wpfcontrollibrary:MyNumericUpDown>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="缩回顺序">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <wpfcontrollibrary:MyNumericUpDown Value="{Binding RetractSequenceNumber,  UpdateSourceTrigger=PropertyChanged}" DecimalPlaces="0" Minimum="0" Maximum="9999"></wpfcontrollibrary:MyNumericUpDown>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+       
+        <StackPanel Orientation="Horizontal" Grid.Row="1">
+            <Button Margin="5" x:Name="AllCylinderStretch" Content="气缸全部伸出" Click="AllCylinderStretch_Click"></Button>
+            <Button Margin="5" x:Name="AllCylinderRetract" Content="气缸全部缩回" Click="AllCylinderRetract_Click"></Button>
+        </StackPanel>
+        
+        <StackPanel Orientation="Horizontal" Grid.Row="2">
+            <ItemsControl ItemsSource="{Binding CylinderSequenceItemList}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <VirtualizingStackPanel/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <GroupBox Header="{Binding CylinderModule.DisplayName}">
+                            <local:CylinderModuleDemoView Module="{Binding CylinderModule}"/>
+                        </GroupBox>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </Grid>
+</local:CylinderListModuleView>

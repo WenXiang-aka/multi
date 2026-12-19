@@ -1,0 +1,28 @@
+﻿<hardware:DemoUIBase  xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+                      x:Class="Mars.SP.HardwareView.ServoGripperCardDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView" xmlns:views="clr-namespace:Mars.SP.HardwareView.IOCardView.Views" xmlns:mcontrol="clr-namespace:Mars.SP.MControl;assembly=Mars.SP.MControl"
+                      mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <mcontrol:ListToObservableCollectionConverter x:Key="ListToObservableCollectionConverter"/>
+    </UserControl.Resources>
+    <Grid>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal">
+                <Button Margin="5" Content="连接" Click="BtnConnectRobot_Click"/>
+                <Button Margin="5" Content="断开" Click="BtnDisConnectRobot_Click"/>
+            </StackPanel>
+            <views:DeviceComponentListView Grid.Row="1"  IOBasesCollection="{Binding DeviceComponents}" ></views:DeviceComponentListView>
+        </Grid>
+    </Grid>
+</hardware:DemoUIBase>

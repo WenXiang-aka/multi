@@ -1,0 +1,20 @@
+﻿<UserControl x:Class="Mars.SP.MControl.WPFControlLibrary.ParamNumericalWithSlideView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.MControl.WPFControlLibrary" xmlns:hc="https://handyorg.github.io/handycontrol"
+             mc:Ignorable="d" >
+    <Grid DataContext="{Binding ParamData, RelativeSource={RelativeSource AncestorType=UserControl} }" >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="110"/>
+            <ColumnDefinition Width="60"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="0"  VerticalAlignment="Center" Margin="5" Content="{Binding Label}"></Label>
+        <local:MyNumericUpDown  Grid.Column="1" Margin="5" Value="{Binding Value, Mode=TwoWay}" Maximum="{Binding Max}" Minimum="{Binding Min}"
+                      DecimalPlaces="{Binding DecimalPlaces}" IsReadOnly="{Binding  IsReadOnly}" PreviewKeyUp="NumericUpDown_PreviewKeyUp" PreviewMouseUp="NumericUpDown_PreviewMouseUp"></local:MyNumericUpDown>
+        <Slider Grid.Column="2"  Margin="5"  VerticalAlignment="Center" Style="{StaticResource  MaterialDesignSlider}" 
+               Value="{Binding Value, Mode=TwoWay}" Maximum="{Binding Max}" Minimum="{Binding Min}"  PreviewMouseUp="Slider_PreviewMouseUp"></Slider>
+    </Grid>
+</UserControl>

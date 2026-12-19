@@ -1,0 +1,32 @@
+﻿<hardware:DemoUIBase  xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+                      x:Class="Mars.SP.Machine.MachineInitializationModuleDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.Machine"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl} }">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition />
+            <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Grid.ColumnSpan="2">
+            <Button  Margin="5" x:Name="ConnectTCPClientBtn" Content="连接检测主机" Click="ConnectTCPClientBtn_Click"></Button>
+            <Button  Margin="5" x:Name="DisConnectTCPClientBtn" Content="断开检测主机" Click="DisConnectTCPClientBtn_Click"></Button>
+            <Button  Margin="5" x:Name="CheckConnectTCPClientBtn" Content="检查连接状态" Click="CheckConnectTCPClientBtn_Click"></Button>
+            <StackPanel  Grid.Column="2" Grid.Row="0" Margin="5" Orientation="Horizontal">
+                <Label VerticalAlignment="Center"  Margin="5" >连接状态</Label>
+                <ToggleButton  Style="{StaticResource MaterialDesignFlatToggleButtonMy}" 
+         IsChecked="{Binding IsTCPClientConnect}" IsEnabled="False" />
+            </StackPanel>
+        </StackPanel>
+      
+        <local:ModuleBaseDemoView Module="{Binding}" Grid.Row="1" Grid.ColumnSpan="2"></local:ModuleBaseDemoView>
+    </Grid>
+</hardware:DemoUIBase>

@@ -1,0 +1,26 @@
+﻿<UserControl x:Class="Mars.SP.MControl.WPFControlLibrary.ParamView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.MControl.WPFControlLibrary"
+             mc:Ignorable="d" 
+             d:DesignHeight="50" d:DesignWidth="200">
+    <Grid DataContext="{Binding ParamData, RelativeSource={RelativeSource AncestorType=UserControl} }" Width="220">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Label Margin="5,5,5,5" Content="{Binding Label, Mode=TwoWay}" ToolTip="{Binding Label}" VerticalAlignment="Center" MinWidth="80" MaxWidth="120" PreviewMouseRightButtonUp="Label_MouseDoubleClick"></Label>
+        <ContentControl  Margin="5" Grid.Column="1" Content="{Binding }" VerticalAlignment="Center" HorizontalAlignment="Left"
+                ContentTemplateSelector="{StaticResource TypeTemplateSelector}" HorizontalContentAlignment="Left" >
+        </ContentControl>
+        <Popup Name="myPopup" Placement="Mouse" StaysOpen="False" AllowsTransparency="True">
+            <Border Background="WhiteSmoke">
+                <ContentControl Margin="5" Content="{Binding }" VerticalAlignment="Center" HorizontalAlignment="Left" Background="White"
+                  ContentTemplateSelector="{StaticResource SetConfigTypeTemplateSelector}" >
+                </ContentControl>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

@@ -1,0 +1,62 @@
+﻿<hardware:DemoUIBase xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+                      x:Class="Mars.SP.HardwareView.RobotArmDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView" xmlns:motioncard="clr-namespace:Mars.SP.HardwareView.MotionCard"
+                     mc:Ignorable="d" 
+             d:DesignHeight="1000" d:DesignWidth="1800">
+    <ScrollViewer MaxHeight="650" VerticalScrollBarVisibility="Auto">
+        <Grid>
+            <Grid.ColumnDefinitions>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="50"/>
+                    <RowDefinition Height="260"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <Button Margin="5" Content="连接" Click="BtnConnectRobot_Click"/>
+                    <Button Margin="5" Content="断开" Click="BtnDisConnectRobot_Click"/>
+                    <Button Margin="5" Content="开始拖拽" x:Name="StartDrag_Btn" Click="StartDrag_Btn_Click"/>
+                    <Button Margin="5" Content="停止拖拽" x:Name="StopDrag_Btn" Click="StopDrag_Btn_Click"/>
+                </StackPanel>
+                <local:RobotMoveOperateView x:Name="RobotMoveOperateView" Grid.Row="1" RobotArmBase="{Binding RobotArmBase}"></local:RobotMoveOperateView>
+                <motioncard:AxisAndPosStackPanelView Grid.Row="2" AxisPosCollection="{Binding PosCollection}"></motioncard:AxisAndPosStackPanelView>
+                <GroupBox Grid.Row="3" Header="圆弧运动">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <motioncard:AxisAndPosStackPanelView Grid.Row="0" AxisPosCollection="{Binding PassPosCollection}"></motioncard:AxisAndPosStackPanelView>
+                        <motioncard:AxisAndPosStackPanelView Grid.Row="1" AxisPosCollection="{Binding TargetPosCollection}"></motioncard:AxisAndPosStackPanelView>
+                        <Grid Grid.Row="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Button Grid.Column="0" Margin="5" Name="MoveCirlePath_Btn" Content="圆弧移动" Click="MoveCirlePath_Btn_Click"></Button>
+                            <Button Grid.Column="1" Margin="5" Name="MoveS_Btn" Content="S路径移动" Click="MoveS_Btn_Click"></Button>
+                        </Grid>
+                    </Grid>
+                </GroupBox>
+                <GroupBox Grid.Row="4" Header="圆弧运动">
+                    <StackPanel Orientation="Horizontal">
+                        <Label VerticalAlignment="Center">路径:</Label>
+                        <TextBox Width="600" Text="{Binding ProgramPath,Mode=TwoWay}"></TextBox>
+                        <Button x:Name="GetPath" Click="GetPath_Click">...</Button>
+                        <Button Margin="5" Content="开始运行" x:Name="StartProgram_Btn" Click="StartProgram_Btn_Click"></Button>
+                    </StackPanel>
+                </GroupBox>
+                <local:MotionCardComponentsDemoView Grid.Row="5"  MotionCardBase="{Binding MotionCardBase}"></local:MotionCardComponentsDemoView>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</hardware:DemoUIBase>

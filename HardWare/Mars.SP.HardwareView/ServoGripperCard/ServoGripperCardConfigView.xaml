@@ -1,0 +1,31 @@
+﻿<hardware:ConfigUIBase  xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+                        x:Class="Mars.SP.HardwareView.ServoGripperCardConfigView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+     <ColumnDefinition/>
+     </Grid.ColumnDefinitions>
+        <StackPanel>
+            <local:CommomConfigView x:Name="CommonConfig" ></local:CommomConfigView>
+            <local:CommomConfigView x:Name="CommuicationConfig"></local:CommomConfigView>
+        </StackPanel>
+
+        <Grid  Grid.Column="1">
+             <Grid.RowDefinitions>
+                 <RowDefinition Height="50"/>
+                 <RowDefinition/>
+             </Grid.RowDefinitions>
+             <Button Content="虚拟初始化" x:Name="VisualIniBtn" Click="VisualIniBtn_Click"></Button>
+            <local:AxesConfigView  x:Name="AxesConfigView" Grid.Row="2"
+                AxisConfigForUserCollection="{Binding AxisConfigForUserCollection}"
+                AxisCongigForGoHomeCollection="{Binding AxisCongigForGoHomeCollection}"></local:AxesConfigView>
+        </Grid> 
+    </Grid>
+</hardware:ConfigUIBase>

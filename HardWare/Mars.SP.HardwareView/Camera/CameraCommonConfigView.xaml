@@ -1,0 +1,19 @@
+﻿<hardware:DemoUIBase  xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare" x:Class="Mars.SP.HardwareView.CameraCommonConfigView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView" xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                      mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <GroupBox Grid.Row="0" Header="{Binding GroupBoxHeader ,RelativeSource={RelativeSource AncestorType=UserControl}}">
+        <Grid >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <wpfcontrollibrary:ParamDataItemListView  ParamDataItemCollection="{Binding CameraCommmonParam.ParamDataItems ,RelativeSource={RelativeSource AncestorType=UserControl}}"/>
+            <Button Margin="0,5,0,5"  Grid.Row="1" Content="设置参数" x:Name="CamParamSetBtn" Click="CamParamSetBtn_Click"/>
+        </Grid>
+    </GroupBox>
+</hardware:DemoUIBase>

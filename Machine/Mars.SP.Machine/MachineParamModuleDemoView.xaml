@@ -1,0 +1,48 @@
+﻿<hardware:DemoUIBase
+    x:Class="Mars.SP.Machine.MachineParamModuleDemoView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+    xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView"
+    xmlns:local="clr-namespace:Mars.SP.Machine"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <Grid DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl}}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Button
+            x:Name="StationParamManageBtn"
+            Margin="5"
+            Click="StationParamManageBtn_Click"
+            Content="参数管理"
+            Visibility="{Binding StationParamManageUser, Converter={StaticResource UserLevel2Visible}}" />
+
+        <ItemsControl Grid.Row="1" ItemsSource="{Binding StationComParamsAndPosParamsItems}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <StackPanel />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <GroupBox Margin="5" Header="{Binding Name}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <hardwareview:AxisPosCollectionView Grid.Row="0" AxisPosCollections="{Binding StationAxisPosParams}" />
+                            <wpfcontrollibrary:ParamDataItemListView Grid.Row="1" ParamDataItemCollection="{Binding StationCommonParams}" />
+                        </Grid>
+                    </GroupBox>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+</hardware:DemoUIBase>

@@ -1,0 +1,115 @@
+[
+  {
+    "S": 1,
+    "F": 2,
+    "ReplyExpected": false,
+    "Name": "Online_data",
+    "SecsItem": {
+      "List": [
+        {
+          "ASCII": "MLUD"
+        },
+        {
+          "ASCII": "1.0"
+        }
+      ]
+    }
+  },
+  {
+    "S": 1,
+    "F": 4,
+    "ReplyExpected": false,
+    "Name": "Selected_Equipment_status_data",
+    "SecsItem": {
+      "List": [
+        {
+          "ASCII": "2"
+        },
+        {
+          "ASCII": "2"
+        },
+        {
+          "ASCII": "2"
+        }
+      ]
+    }
+  },
+  {
+    "S": 1,
+    "F": 14,
+    "ReplyExpected": false,
+    "Name": "Selected_Equipment_status_data",
+    "SecsItem": {
+      "List": [
+        {
+          "Binary": [
+            0
+          ]
+        },
+        {
+          "ASCII": "MLUD"
+        },
+        {
+          "ASCII": "1.0"
+        }
+      ]
+    }
+  },
+  {
+    "S": 1,
+    "F": 14,
+    "ReplyExpected": false,
+    "Name": "CommomReply",
+    "SecsItem": {
+      "Binary": [ 0 ]
+    }
+  },
+  {
+    "S": 6,
+    "F": 11,
+    "ReplyExpected": false,
+    "Name": "Event_report",
+    "SecsItem": {
+      "List": [
+        {
+          "U4": [ 3 ]
+        },
+        {
+          "U4": [ 102031 ]
+        },
+        {
+          "List": [
+            {
+              "List": [
+                {
+                  "U4": [ 103001 ]
+                },
+                {
+                  "List": [
+                    {
+                      "U1": [ 2 ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "List": [
+                {
+                  "U4": [ 103002 ]
+                },
+                {
+                  "List": [
+                    {
+                      "A": [ "WEFUPI09" ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+]

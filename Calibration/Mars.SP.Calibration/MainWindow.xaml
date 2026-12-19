@@ -1,0 +1,276 @@
+﻿<wpfcontrollibrary:MWindow  xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                            x:Class="Mars.SP.Calibration.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:hdware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+        xmlns:hdControls="clr-namespace:Mars.SP.HardwareView.MotionCard;assembly=Mars.SP.HardwareView"
+        xmlns:local="clr-namespace:Mars.SP.Calibration" xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+                            xmlns:handyui="https://handyorg.github.io/handycontrol"
+                            xmlns:i="http://schemas.microsoft.com/xaml/behaviors" 
+                            xmlns:view="clr-namespace:Mars.SP.Calibration.View;assembly=Mars.SP.Calibration.View" xmlns:machine="clr-namespace:Mars.SP.Machine;assembly=Mars.SP.Machine"
+                            mc:Ignorable="d"
+        Title="MainWindow" Height="1080" Width="1920"
+        Closed="MWindow_Closed">
+    <Window.Resources>
+        <ResourceDictionary>
+            <DataTemplate  x:Key="CameraExNoAxisCalibTemplate">
+                <view:CameraExNoAxisCalibView  CameraExCalib="{ Binding }"></view:CameraExNoAxisCalibView>
+            </DataTemplate>
+            <DataTemplate  x:Key="CameraExCalibTemplate">
+                <view:CameraExParamCalibView  CameraExCalib="{ Binding }"></view:CameraExParamCalibView>
+            </DataTemplate>
+            <DataTemplate x:Key="CameraFusionCalibTemplate">
+                <view:CameraFusionCalibView  CameraFusionCalib="{ Binding }"></view:CameraFusionCalibView>
+            </DataTemplate>
+            <DataTemplate x:Key="SuckerCalibTemplate">
+                <view:SuckerCalibView  SuckerCalib="{Binding }"></view:SuckerCalibView>
+            </DataTemplate>
+            <DataTemplate x:Key="HardWareDemoTemplate">
+                <view:HardWareDemoMachineCalibView ></view:HardWareDemoMachineCalibView>
+            </DataTemplate>
+            <DataTemplate x:Key="CalibVerifyViewTemplate">
+                <view:CalibVerifyView CalibVerify="{Binding }" ></view:CalibVerifyView>
+            </DataTemplate>
+            <local:CalibUITypeTemplateSelector x:Key="CalibUITypeTemplateSelector"
+                             CameraExNoAxisCalibTemplate="{StaticResource CameraExNoAxisCalibTemplate}"
+                             CameraExCalibTemplate="{StaticResource CameraExCalibTemplate}"
+                             CameraFusionCalibTemplate="{StaticResource CameraFusionCalibTemplate}"  
+                             SuckerCalibTemplate="{StaticResource SuckerCalibTemplate}"
+                             HardWareDemoTemplate="{StaticResource  HardWareDemoTemplate}"
+                             CalibVerifyTemplate="{StaticResource  CalibVerifyViewTemplate}"
+                           />
+        </ResourceDictionary>
+    </Window.Resources>
+    <Grid Margin="5">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+        <Border BorderBrush="{StaticResource BackgroundBrush }" BorderThickness="2 2 0 2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <!--<Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <ListBox x:Name="CameraExCalib_ListBox" ItemsSource="{Binding CameraExCalibs}" SelectedItem="{Binding CurrentCameraCalib}"
+                             SelectionChanged="CameraExCalib_ListBox_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock x:Name="CameraExCalib_TextBox" Text="{Binding Name}" PreviewMouseDown="CameraExCalib_TextBox_PreviewMouseDown"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <materialDesign:ColorZone Mode="PrimaryMid" Grid.Row="1" Effect="{DynamicResource MaterialDesignShadowDepth5}">
+                        <TextBlock Margin="10" Text="相机标定" />
+                    </materialDesign:ColorZone>
+                    <Button   Style="{StaticResource MaterialDesignFloatingActionButton}" Click="Button_Click" VerticalAlignment="Bottom" HorizontalAlignment="Right"   Grid.Row="0" Width="40" Height="40" Margin="0 0 28 -20" Content="{materialDesign:PackIcon Kind=Plus, Size=22}" />
+                </Grid>-->
+                <!--<materialDesign:DialogHost x:Name="CameraExCalibDialogHost" Grid.Row="0" DialogClosing="CameraExCalibDialogHost_DialogClosing" DialogTheme="Inherit">
+                    <materialDesign:DialogHost.DialogContent>
+                        <StackPanel Margin="16">
+                            <TextBlock Text="添加" />
+                            <wpfcontrollibrary:MyTextBox Margin="0 8 0 0" HorizontalAlignment="Stretch" />
+                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Right">
+                                <Button Style="{StaticResource MaterialDesignFlatButton}" IsDefault="True"
+                                 Margin="0 8 8 0"  Content="添加"  Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}">
+                                    <Button.CommandParameter>
+                                        <system:Boolean xmlns:system="clr-namespace:System;assembly=mscorlib">
+                                            True
+                                        </system:Boolean>
+                                    </Button.CommandParameter>
+                                </Button>
+                                <Button  Style="{StaticResource MaterialDesignFlatButton}" IsCancel="True" Margin="0 8 8 0"
+                                  Content="取消" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}">
+                                    <Button.CommandParameter>
+                                        <system:Boolean xmlns:system="clr-namespace:System;assembly=mscorlib">
+                                            False
+                                        </system:Boolean>
+                                    </Button.CommandParameter>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </materialDesign:DialogHost.DialogContent>
+                    <Border  BorderThickness="2"   BorderBrush="{StaticResource BackgroundBrush}"  MinHeight="150"  ClipToBounds="True">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <ListBox x:Name="CameraExCalib_ListBox" ItemsSource="{Binding CameraExCalibs}" SelectedItem="{Binding CurrentCameraCalib}"\
+                                     SelectionChanged="CameraExCalib_ListBox_SelectionChanged">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="CameraExCalib_TextBox" Text="{Binding Name}" PreviewMouseDown="CameraExCalib_TextBox_PreviewMouseDown"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <materialDesign:ColorZone Mode="PrimaryMid" Grid.Row="1" Effect="{DynamicResource MaterialDesignShadowDepth5}">
+                                <TextBlock Margin="10" Text="相机标定" />
+                            </materialDesign:ColorZone>
+                            <Button Style="{StaticResource MaterialDesignFloatingActionButton}"
+                                    Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
+                                    VerticalAlignment="Bottom" HorizontalAlignment="Right"   Grid.Row="0" Width="40" Height="40"Margin="0 0 28 -20" Content="{materialDesign:PackIcon Kind=Plus, Size=22}" />
+                        </Grid>
+                    </Border>
+                </materialDesign:DialogHost>-->
+
+                <!--<materialDesign:DialogHost x:Name="CameraFusionCalibDialogHost" Grid.Row="1" DialogClosing="CameraFusionCalib_DialogClosing" DialogTheme="Inherit">
+                    <materialDesign:DialogHost.DialogContent>
+                        <StackPanel Margin="16">
+                            <TextBlock Text="添加" />
+                            <wpfcontrollibrary:MyTextBox Margin="0 8 0 0" HorizontalAlignment="Stretch" />
+                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Right">
+                                <Button Style="{StaticResource MaterialDesignFlatButton}" IsDefault="True"
+                                 Margin="0 8 8 0"  Content="添加"  Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}">
+                                    <Button.CommandParameter>
+                                        <system:Boolean xmlns:system="clr-namespace:System;assembly=mscorlib">
+                                            True
+                                        </system:Boolean>
+                                    </Button.CommandParameter>
+                                </Button>
+                                <Button  Style="{StaticResource MaterialDesignFlatButton}" IsCancel="True" Margin="0 8 8 0"
+                                  Content="取消" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}">
+                                    <Button.CommandParameter>
+                                        <system:Boolean xmlns:system="clr-namespace:System;assembly=mscorlib">
+                                            False
+                                        </system:Boolean>
+                                    </Button.CommandParameter>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </materialDesign:DialogHost.DialogContent>
+                    <Border  BorderThickness="2"   BorderBrush="{StaticResource BackgroundBrush}"  MinHeight="150"  ClipToBounds="True">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <ListBox x:Name="CameraFusionCalib_ListBox"  ItemsSource="{Binding CameraFusionCalibs}" SelectedItem="{Binding CurrentCameraCalib}" >
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="CameraFusionCalib_TextBox" Text="{Binding Name}" PreviewMouseDown="CameraFusionCalib_TextBox_PreviewMouseDown"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <materialDesign:ColorZone Mode="PrimaryMid"  Grid.Row="1" Effect="{DynamicResource MaterialDesignShadowDepth5}">
+                                <TextBlock Margin="10" Text="相机融合标定" />
+                            </materialDesign:ColorZone>
+                            <Button Style="{StaticResource MaterialDesignFloatingActionButton}"
+                             Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
+                             VerticalAlignment="Bottom" HorizontalAlignment="Right"   Grid.Row="0" Width="40" Height="40"
+                             Margin="0 0 28 -20" Content="{materialDesign:PackIcon Kind=Plus, Size=22}" />
+                        </Grid>
+                    </Border>
+                </materialDesign:DialogHost>
+                <materialDesign:DialogHost x:Name="SuckerCalibDialogHost" Grid.Row="2" DialogClosing="SuckerCalibDialogHost_DialogClosing" DialogTheme="Inherit">
+                    <materialDesign:DialogHost.DialogContent>
+                        <StackPanel Margin="16">
+                            <TextBlock Text="添加" />
+                            <wpfcontrollibrary:MyTextBox Margin="0 8 0 0" HorizontalAlignment="Stretch" />
+                            <StackPanel Orientation="Horizontal"  HorizontalAlignment="Right">
+                                <Button Style="{StaticResource MaterialDesignFlatButton}" IsDefault="True"
+                                        Margin="0 8 8 0"  Content="添加"  Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}">
+                                    <Button.CommandParameter>
+                                        <system:Boolean xmlns:system="clr-namespace:System;assembly=mscorlib">
+                                            True
+                                        </system:Boolean>
+                                    </Button.CommandParameter>
+                                </Button>
+                                <Button  Style="{StaticResource MaterialDesignFlatButton}" IsCancel="True" Margin="0 8 8 0"
+                     Content="取消" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}">
+                                    <Button.CommandParameter>
+                                        <system:Boolean xmlns:system="clr-namespace:System;assembly=mscorlib">
+                                            False
+                                        </system:Boolean>
+                                    </Button.CommandParameter>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+                    </materialDesign:DialogHost.DialogContent>
+                    <Border  BorderThickness="2"   BorderBrush="{StaticResource BackgroundBrush}"  MinHeight="150"  ClipToBounds="True">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <ListBox x:Name="SuckerCalib_ListBox"  ItemsSource="{Binding SuckerCalibs}" SelectedItem="{Binding CurrentCameraCalib}"  >
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock x:Name="SuckerCalib_TextBox" Text="{Binding Name}" PreviewMouseDown="SuckerCalib_TextBox_PreviewMouseDown"/>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                            <materialDesign:ColorZone Mode="PrimaryMid"  Grid.Row="1" Effect="{DynamicResource MaterialDesignShadowDepth5}">
+                                <TextBlock Margin="10" Text="吸嘴标定" />
+                            </materialDesign:ColorZone>
+                            <Button Style="{StaticResource MaterialDesignFloatingActionButton}"
+                Command="{x:Static materialDesign:DialogHost.OpenDialogCommand}"
+                VerticalAlignment="Bottom" HorizontalAlignment="Right"   Grid.Row="0" Width="40" Height="40"
+                Margin="0 0 28 -20" Content="{materialDesign:PackIcon Kind=Plus, Size=22}" />
+                        </Grid>
+                    </Border>
+                </materialDesign:DialogHost>-->
+
+
+                <ListView Grid.Row="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                          x:Name="CameraCalib_ListBox" ItemsSource="{Binding CameraCalibCollectionView}" SelectedItem="{Binding CurrentCameraCalib}" Style="{StaticResource MaterialDesignListView}">
+                    <ListView.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate>
+                                    <Label Margin="5" Content="{Binding Name}" FontSize="15" Height="35" Padding="10,0,0,0" VerticalContentAlignment="Center"  FontWeight="Bold" Background="{DynamicResource MaterialDesign.Brush.Primary}" Foreground="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"/>
+                                </DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                        </GroupStyle>
+                    </ListView.GroupStyle>
+                    <ListView.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem x:Name="AddCalibMenuItem"  Header="添加" Click="AddCalibMenuItem_Click"/>
+                            <MenuItem x:Name="DeleteCalibMenuItem" Header="删除" Click="DeleteCalibMenuItem_Click"/>
+                            <MenuItem x:Name="ConfigMenuItem" Header="配置" Click="ConfigMenuItem_Click"/>
+                        </ContextMenu>
+                    </ListView.ContextMenu>
+                   
+                    <ListView.ItemTemplate >
+                        <DataTemplate >
+                            <TextBlock x:Name="CalibNameText"  Text="{Binding Name}" PreviewMouseDown="CalibNameText_PreviewMouseDown"/>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                    <!--<ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="VerticalContentAlignment" Value="Stretch"></Setter>
+                         
+                        </Style>
+                    </ListView.ItemContainerStyle>-->
+                </ListView>
+
+                <Button x:Name="HardWareDemoBtn" Grid.Row="4" Content="硬件调试" Click="HardWareDemoBtn_Click"></Button>
+   
+            </Grid>
+        </Border>
+
+
+        <Border  Grid.Row="0" Grid.Column="1" BorderThickness="2"  BorderBrush="{StaticResource BackgroundBrush}" DataContext="{Binding CurrentCameraCalib, UpdateSourceTrigger=PropertyChanged, Mode=TwoWay}" >
+            <!--<local:CameraExParamCalibView  CameraExCalib="{ Binding CameraExCalib}"></local:CameraExParamCalibView>-->
+            <!--<local:CameraFusionCalibView  CameraFusionCalib="{ Binding CameraFusionCalib}"></local:CameraFusionCalibView>-->
+            <ContentControl  x:Name="ContentControl0" Content="{Binding}"  VerticalAlignment="Center" HorizontalAlignment="Left"
+                             ContentTemplateSelector="{StaticResource CalibUITypeTemplateSelector}" HorizontalContentAlignment="Left" ></ContentControl>
+        </Border>
+            
+ 
+        <Button x:Name="SaveBtn" Grid.Row="1" Grid.Column="1" Margin="5,5,15,5" Content="保存" Width="80" HorizontalAlignment="Right"
+                Click="SaveBtn_Click"></Button>
+    </Grid>
+</wpfcontrollibrary:MWindow>

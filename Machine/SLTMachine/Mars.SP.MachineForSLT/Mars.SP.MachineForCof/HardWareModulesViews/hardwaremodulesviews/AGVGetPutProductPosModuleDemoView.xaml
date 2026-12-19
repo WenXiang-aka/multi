@@ -1,0 +1,29 @@
+﻿<local:AGVGetPutProductPosModuleView x:Class="Mars.SP.MachineForSLT.AGVGetPutProductPosModuleDemoView"
+                                     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                                     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                                     xmlns:local="clr-namespace:Mars.SP.MachineForSLT"
+                                     xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView"
+                                     xmlns:machine="clr-namespace:Mars.SP.Machine;assembly=Mars.SP.Machine"
+                                     mc:Ignorable="d"
+                                     d:DesignHeight="900"
+                                     d:DesignWidth="1300">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled"
+                  CanContentScroll="False">
+
+        <StackPanel DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl}}">
+
+            <hardwareview:AxisPosCollectionListView Margin="5"
+                                                     AxisPosCollectionList="{Binding AxisPosCollectionList}"
+                                                     Visibility="{Binding AxisPosCollectionList, Converter={StaticResource Object2VisibilityConverter}}"/>
+
+            <machine:ModuleBaseWithCommandDemoView x:Name="CommonModuleView"
+                                                   Margin="5"
+                                                   Module="{Binding}"/>
+
+        </StackPanel>
+    </ScrollViewer>
+</local:AGVGetPutProductPosModuleView>

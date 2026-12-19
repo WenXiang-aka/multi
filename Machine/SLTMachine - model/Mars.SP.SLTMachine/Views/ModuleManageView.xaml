@@ -1,0 +1,60 @@
+﻿<wpfcontrollibrary:MUserControl  xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                                 x:Class="Mars.SP.SLTMachine.ModuleManageView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.SLTMachine"
+             mc:Ignorable="d" 
+             d:DesignHeight="1000" d:DesignWidth="1800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+
+        <!--<ListBox Grid.Column="0" Style="{StaticResource  MaterialDesignNavigationPrimaryListBox}"     BorderThickness="2" BorderBrush="{DynamicResource MaterialDesign.Brush.Primary }"
+                 ItemsSource="{Binding Modules }"  DisplayMemberPath="DisplayName" SelectedItem="{Binding Module}" SelectedIndex="-1" >
+            <ListBox.ContextMenu>
+                <ContextMenu>
+                    <MenuItem x:Name="AddModuleMenuItem"  Header="添加" Click="AddModuleMenuItem_Click"/>
+                    <MenuItem x:Name="DeleteModuleMenuItem" Header="删除" Click="DeleteModuleMenuItem_Click"/>
+                    <MenuItem x:Name="ModuleConfigMenuItem" Header="配置" Click="ModuleConfigMenuItem_Click"/>
+                </ContextMenu>
+            </ListBox.ContextMenu>
+        </ListBox>-->
+        <ListView Grid.Row="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+             x:Name="CameraCalib_ListBox" ItemsSource="{Binding ModulesCollectionView}" SelectedItem="{Binding Module}" Style="{StaticResource MaterialDesignListView}">
+            <ListView.GroupStyle>
+                <GroupStyle>
+                    <GroupStyle.HeaderTemplate>
+                        <DataTemplate>
+                            <Label Margin="5" Content="{Binding Name}" FontSize="15" Height="35" Padding="10,0,0,0" VerticalContentAlignment="Center"  FontWeight="Bold" Background="{DynamicResource MaterialDesign.Brush.Primary}" Foreground="{DynamicResource MaterialDesign.Brush.Primary.Foreground}"/>
+                        </DataTemplate>
+                    </GroupStyle.HeaderTemplate>
+                </GroupStyle>
+            </ListView.GroupStyle>
+            <ListView.ContextMenu>
+                <ContextMenu>
+                    <MenuItem x:Name="AddModuleMenuItem"  Header="添加" Click="AddModuleMenuItem_Click"/>
+                    <MenuItem x:Name="DeleteModuleMenuItem" Header="删除" Click="DeleteModuleMenuItem_Click"/>
+                    <MenuItem x:Name="ModuleConfigMenuItem" Header="配置" Click="ModuleConfigMenuItem_Click"/>
+                </ContextMenu>
+            </ListView.ContextMenu>
+            <ListView.ItemTemplate >
+                <DataTemplate >
+                    <TextBlock Text="{Binding DisplayName}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center"  VerticalAlignment="Stretch" Background="Gray"
+                      ShowsPreview="True" />
+        <Border  Grid.Column="2"  BorderThickness="2" BorderBrush="{DynamicResource MaterialDesign.Brush.Primary }">
+            <ContentControl Margin="5" x:Name="ContentControl" Content="{Binding Module.DemoUIBase}" 
+                  VerticalAlignment="Top" ></ContentControl>
+        </Border>
+      
+    </Grid>
+</wpfcontrollibrary:MUserControl>

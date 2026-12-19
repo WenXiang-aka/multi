@@ -1,0 +1,84 @@
+﻿<local:AGVDownCamLocateModuleView x:Class="Mars.SP.MachineForSLT.AGVDownCamLocateModuleDemoView"
+                                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                                  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                                  xmlns:local="clr-namespace:Mars.SP.MachineForSLT"
+                                  xmlns:machine="clr-namespace:Mars.SP.Machine;assembly=Mars.SP.Machine"
+                                  xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView"
+                                  mc:Ignorable="d"
+                                  d:DesignHeight="900"
+                                  d:DesignWidth="1600">
+
+    <Grid DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl}}" MaxHeight="700">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="730"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <ListBox Style="{StaticResource MaterialDesignChoiceChipPrimaryListBox}"  x:Name="RadioButtonGroupChoiceChipPrimary"
+           ItemsSource="{Binding CameraBaseList }"  DisplayMemberPath="Name" SelectedItem="{Binding CurrentCam}" ></ListBox>
+
+            <hardwareview:VisionDemoView x:Name="VisionDemo"
+                                         Grid.Row="1"
+                                         AxisX="{Binding AxisX}"
+                                         AxisY="{Binding AxisY}"
+                                         AxisZ="{Binding AxisZ}"
+                                         AxisR="{Binding AxisR}"
+                                         Camera="{Binding CurrentCam}"/>
+        </Grid>
+
+        <ScrollViewer Grid.Column="1"
+                      Margin="5"
+                      MaxHeight="780"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+
+            <StackPanel>
+
+                <machine:ModuleBaseWithCommandDemoView Module="{Binding}"
+                                                       Margin="0,0,0,5"/>
+
+                <hardwareview:CameraCommonConfigView GroupBoxHeader="下相机参数"
+                                                     Camera="{Binding CurrentCam}"
+                                                     CameraCommmonParam="{Binding DownCamCameraCommmonParam}"
+                                                     Margin="0,0,0,5"/>
+
+                <machine:GetRectCenterByModelAndLineParamSetView GroupBoxHeader="产品定位算法参数"
+                                                                 IsShowCreateView="True"
+                                                                 AlgorithmGetFeatureCenter="{Binding DownCamAlgorParam}"
+                                                                 SaveModelPath="{Binding AGVDownCamLocateAlgorParamModelPath}"
+                                                                 MHImage="{Binding CurrentImage}"
+                                                                 CreateModelHandler="GetRectCenterByModelAndLineParamSetView_CreateModelHandler"/>
+
+                <GroupBox Header="产品定位结果" Margin="0,5,0,0">
+                    <DataGrid ItemsSource="{Binding VisionCompareResults}"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              Height="220"
+                              HorizontalScrollBarVisibility="Auto">
+
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="产品" Binding="{Binding ProductIndex}" Width="60"/>
+                            <DataGridTextColumn Header="上点ΔX" Binding="{Binding TopOffsetX, StringFormat=F3}" Width="85"/>
+                            <DataGridTextColumn Header="上点ΔY" Binding="{Binding TopOffsetY, StringFormat=F3}" Width="85"/>
+                            <DataGridTextColumn Header="下点ΔX" Binding="{Binding BottomOffsetX, StringFormat=F3}" Width="85"/>
+                            <DataGridTextColumn Header="下点ΔY" Binding="{Binding BottomOffsetY, StringFormat=F3}" Width="85"/>
+                            <DataGridTextColumn Header="Δ角度" Binding="{Binding AngleOffset, StringFormat=F3}" Width="85"/>
+                            <DataGridCheckBoxColumn Header="结果" Binding="{Binding IsOK}" Width="60"/>
+                        </DataGrid.Columns>
+
+                    </DataGrid>
+                </GroupBox>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</local:AGVDownCamLocateModuleView>

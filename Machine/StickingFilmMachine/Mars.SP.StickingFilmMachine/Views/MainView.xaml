@@ -1,0 +1,219 @@
+﻿<wpfcontrollibrary:MUserControl  xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                                 x:Class="Mars.SP.StickingFilmMachine.MainView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.StickingFilmMachine"
+             xmlns:HalconDotNet="clr-namespace:HalconDotNet;assembly=halcondotnet" xmlns:views="clr-namespace:Mars.SP.HardwareView.IOCardView.Views;assembly=Mars.SP.HardwareView" xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+                                 mc:Ignorable="d" 
+             d:DesignHeight="1080" d:DesignWidth="1800" >
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <!--<RowDefinition Height="30"/>-->
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+        </Grid>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition/>
+                <ColumnDefinition  Width="200"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <Image Source="/Properties/ssion.png" Width="100" HorizontalAlignment="Left"></Image>
+                <wpfcontrollibrary:ParamDataItemStackView  Width="190" ParamDataItemCollection="{Binding MachineParamModule.YieldItemCollection}"/>
+                <Button Margin="5" Name="ClearYields_Btn" Content="清除产能" Click="ClearYields_Btn_Click"></Button>
+            </StackPanel>
+            <Grid Grid.Column="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <HalconDotNet:HSmartWindowControlWPF x:Name="FilmUpCamHSmartWindowControl" 
+                    Grid.Row="0" Grid.Column="0" 
+                    HorizontalAlignment="Stretch" 
+                    VerticalAlignment="Stretch" 
+                    Margin="5,5,5,5" 
+                    HImagePart="{Binding Rect1,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged , ElementName=uc}">
+                    <HalconDotNet:HIconicDisplayObjectWPF IconicObject="{Binding DisplayImage, ElementName=uc}"/>
+                    <HalconDotNet:HIconicDisplayObjectWPF IconicObject="{Binding DisplayObj, ElementName=uc}"/>
+                </HalconDotNet:HSmartWindowControlWPF>
+                <HalconDotNet:HSmartWindowControlWPF x:Name="FilmDownHSmartWindowControl" 
+                      Grid.Row="0"  Grid.Column="1" 
+                      HorizontalAlignment="Stretch" 
+                      VerticalAlignment="Stretch" 
+                      Margin="5,5,5,5" 
+                      HImagePart="{Binding Rect1,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged , ElementName=uc}">
+                    <HalconDotNet:HIconicDisplayObjectWPF IconicObject="{Binding DisplayImage, ElementName=uc}"/>
+                    <HalconDotNet:HIconicDisplayObjectWPF IconicObject="{Binding DisplayObj, ElementName=uc}"/>
+                </HalconDotNet:HSmartWindowControlWPF>
+                <HalconDotNet:HSmartWindowControlWPF x:Name="ProductUpHSmartWindowControl" 
+                       Grid.Row="1"  Grid.Column="0" 
+                       HorizontalAlignment="Stretch" 
+                       VerticalAlignment="Stretch" 
+                       Margin="5,5,5,5" 
+                       HImagePart="{Binding Rect1,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged , ElementName=uc}">
+                    <HalconDotNet:HIconicDisplayObjectWPF IconicObject="{Binding DisplayImage, ElementName=uc}"/>
+                    <HalconDotNet:HIconicDisplayObjectWPF IconicObject="{Binding DisplayObj, ElementName=uc}"/>
+                </HalconDotNet:HSmartWindowControlWPF>
+                <HalconDotNet:HSmartWindowControlWPF x:Name="RecheckProductDownHSmartWindowControl" 
+                       Grid.Row="1"  Grid.Column="1" 
+                       HorizontalAlignment="Stretch" 
+                       VerticalAlignment="Stretch" 
+                       Margin="5,5,5,5" 
+                       HImagePart="{Binding Rect1,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged , ElementName=uc}">
+                    <HalconDotNet:HIconicDisplayObjectWPF IconicObject="{Binding DisplayImage, ElementName=uc}"/>
+                    <HalconDotNet:HIconicDisplayObjectWPF IconicObject="{Binding DisplayObj, ElementName=uc}"/>
+                </HalconDotNet:HSmartWindowControlWPF>
+            </Grid>
+            
+            <StackPanel Grid.Column="2">
+                <Button Margin="5" Name="AutoRun_Btn" Content="自动运行" Click="AutoRun_Btn_Click" IsEnabled="{Binding AutoRunBtnEnable}"></Button>
+                <Button Margin="5" Name="Pause_ReStart_Btn" Content="暂停" Click="Pause_ReStart_Btn_Click"  IsEnabled="{Binding PauseOrResetBtnEnable}" Visibility="{Binding AdministratorUser, Converter= {StaticResource UserLevel2Visible }}"></Button>
+                <Button Margin="5" Name="Reset_Btn" Content="系统复位" Click="Reset_Btn_Click"  IsEnabled="{Binding ResetBtnEnable}"  Visibility="{Binding AdministratorUser, Converter= {StaticResource UserLevel2Visible }}"></Button>
+                <Button Margin="5" Name="Stop_Btn" Content="停止" Click="Stop_Btn_Click" IsEnabled="{Binding StopBtnEnable}"></Button>
+                <GroupBox Margin="5" Header="常用操作" >
+                    <!--<GroupBox.HeaderTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Height="25">
+                                <TextBlock Text="常用操作" VerticalAlignment="Center" Margin="5"/>
+                                <ToggleButton x:Name="ExpendToggleBtn"   Style="{StaticResource MaterialDesignFlatToggleButton}" VerticalAlignment="Center" Click="ExpendToggleBtn_Click" >
+                                    <materialDesign:PackIcon  Kind="ChevronDoubleDown" Padding="100"  HorizontalAlignment="Center" VerticalAlignment="Center" Height="20" Width="20" />
+                                </ToggleButton>
+                            </StackPanel>
+                        </DataTemplate>
+                    </GroupBox.HeaderTemplate>
+                    <StackPanel>
+                        <Border  Grid.Row="3">
+                            <Border.Style>
+                                <Style TargetType="Border">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsChecked, ElementName=ExpendToggleBtn}" Value="true">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <views:DeviceComponentListView  IOBasesCollection="{Binding  HardWaresAndParams.DeviceComponents}"/>
+                        </Border>
+                    </StackPanel>-->
+                    <StackPanel>
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <Label Margin="5" Content="离子风扇"></Label>
+                                <ToggleButton Grid.Column="1"  Margin="5"  x:Name="Fan_Btn" Click="Fan_Btn_Click" IsChecked="{Binding IsFanOpen}"></ToggleButton>
+                            </Grid>
+                        </StackPanel>
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <Label Margin="5" Content="日光灯"></Label>
+                                <ToggleButton Grid.Column="1"  Margin="5"  x:Name="SunLigt_Btn" Click="SunLigt_Btn_Click"></ToggleButton>
+                            </Grid>
+                        </StackPanel>
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <Label Margin="5" Content="屏蔽安全门"></Label>
+                                <ToggleButton Grid.Column="1"  Margin="5"  x:Name="DisableSafeDoor_Btn" IsChecked="{Binding MachineInitializationModule.IsDisableSafeDoor}"></ToggleButton>
+                            </Grid>
+                        </StackPanel>
+
+                        <Button Margin="5" Name="CloseBuzzerBtn" Content="关闭蜂鸣器" Click="CloseBuzzerBtn_Click" />
+                        
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Margin="5" Header="各站状态" >
+                    <ListView ItemsSource="{Binding StationsCollection }">
+                        <ListView.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Vertical"/>
+                                <!-- 关键：设置水平方向 -->
+                            </ItemsPanelTemplate>
+                        </ListView.ItemsPanel>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="-8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+                                    <Label Content="{Binding DisplayName}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="1"  HorizontalContentAlignment="Center" VerticalContentAlignment="Center"></Label>
+                                    <TextBlock Grid.Column="1" Margin="10,0,0,0" Text="{Binding StateType}" VerticalAlignment="Center"></TextBlock>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </GroupBox>
+                <Button Margin="5" Name="Test_Btn" Content="测试" Click="Test_Btn_Click"  Visibility="{Binding AdministratorUser, Converter= {StaticResource UserLevel2Visible }}"></Button>
+            </StackPanel>
+        </Grid>
+
+        <!--<Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="auto"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <StackPanel  Orientation="Horizontal">
+                <ListView  ItemsSource="{Binding DeviceBasesCollection }">
+                    <ListView.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                            --><!-- 关键：设置水平方向 --><!--
+                        </ItemsPanelTemplate>
+                    </ListView.ItemsPanel>
+                    --><!-- ItemTemplate 内容 --><!--
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid  Margin="0,-8,0,-8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <Label Content="{Binding Name}" HorizontalAlignment="Center" VerticalAlignment="Center"></Label>
+                                <TextBlock Grid.Column="1" Text="{Binding DeviceState}"  VerticalAlignment="Center"></TextBlock>
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+                <StackPanel Orientation="Horizontal">
+                    <Label VerticalAlignment="Center" >视觉连接状态</Label>
+                    <ToggleButton  Height="20" Width="20" Style="{StaticResource MaterialDesignFlatToggleButtonMy}"  IsChecked="{Binding MachineInitializationModule.IsTCPClientConnect}" IsEnabled="False" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel   Grid.Column="1" Orientation="Horizontal"  HorizontalAlignment="Right" Margin="5,0,5,0">
+                <Border BorderThickness="1" BorderBrush="Purple" >
+                    <StackPanel  Orientation="Horizontal"  >
+                        <Label VerticalAlignment="Center" >当前配方:</Label>
+                        <TextBox Text="{Binding stationManager.CurrentRecipeName}" IsReadOnly="True"></TextBox>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+          
+        </Grid>-->
+      
+       
+    </Grid>
+</wpfcontrollibrary:MUserControl>

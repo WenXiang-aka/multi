@@ -1,0 +1,17 @@
+﻿<prism:PrismApplication
+    x:Class="Mars.SP.Machine2510.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="clr-namespace:Mars.SP.Machine2510"
+    xmlns:prism="http://prismlibrary.com/"
+    DispatcherUnhandledException="PrismApplication_DispatcherUnhandledException"
+    Exit="PrismApplication_Exit">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Mars.SP.WPFResocuce;component/ResourceDictionary.xaml" />
+                <ResourceDictionary Source="/Mars.SP.MControl.WPFControlLibrary;component/Themes/Generic.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</prism:PrismApplication>

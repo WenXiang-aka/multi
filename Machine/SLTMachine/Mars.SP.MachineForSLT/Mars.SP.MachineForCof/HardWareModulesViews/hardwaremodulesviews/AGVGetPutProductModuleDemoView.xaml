@@ -1,0 +1,78 @@
+﻿<local:AGVGetPutProductModuleView x:Class="Mars.SP.MachineForSLT.AGVGetPutProductModuleDemoView"
+                                  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                                  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                                  xmlns:local="clr-namespace:Mars.SP.MachineForSLT"
+                                  xmlns:machine="clr-namespace:Mars.SP.Machine;assembly=Mars.SP.Machine"
+                                  xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView"
+                                  mc:Ignorable="d"
+                                  d:DesignHeight="800"
+                                  d:DesignWidth="1500">
+
+    <ScrollViewer MaxHeight="650"
+                  VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+
+        <Grid DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl}}"
+              Margin="6"
+              ClipToBounds="True">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="700"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左边：相机 + XYZ轴调试 -->
+            <Grid Grid.Column="0"
+                  ClipToBounds="True">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="600"/>
+                </Grid.RowDefinitions>
+
+                <ListBox x:Name="CameraListBox"
+                         Style="{StaticResource MaterialDesignChoiceChipPrimaryListBox}"
+                         ItemsSource="{Binding CameraBaseList}"
+                         DisplayMemberPath="Name"
+                         SelectedItem="{Binding CurrentCam}"
+                         Margin="0,0,0,6"/>
+
+                <hardwareview:VisionDemoView x:Name="VisionDemo"
+                                             Grid.Row="1"
+                                             AxisX="{Binding AxisX}"
+                                             AxisY="{Binding AxisY}"
+                                             AxisZ="{Binding AxisZ}"
+                                             Camera="{Binding CurrentCam}"/>
+            </Grid>
+
+            <!-- 右边：上面主流程，下面位置模块 -->
+            <Grid Grid.Column="1"
+                  Margin="5,0,0,0"
+                  ClipToBounds="True">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- 主模块：夹爪序号、产品序号、流程按钮 -->
+                <machine:ModuleBaseWithCommandDemoView x:Name="MainCommandView"
+                                                       Grid.Row="0"
+                                                       HorizontalAlignment="Stretch"
+                                                       VerticalAlignment="Top"
+                                                       ClipToBounds="True"/>
+
+                <!-- 位置模块：取料位置、放料位置、Z位置、移动至、更新 -->
+                <machine:ModuleBaseWithCommandDemoView x:Name="PosCommandView"
+                                                       Grid.Row="1"
+                                                       Margin="0,8,0,0"
+                                                       HorizontalAlignment="Stretch"
+                                                       VerticalAlignment="Top"
+                                                       ClipToBounds="True"/>
+            </Grid>
+
+        </Grid>
+    </ScrollViewer>
+</local:AGVGetPutProductModuleView>

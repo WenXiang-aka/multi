@@ -1,0 +1,102 @@
+﻿<local:GripperPosCalibModuleView x:Class="Mars.SP.MachineForSLT.GripperPosCalibModuleDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.MachineForSLT" xmlns:machine="clr-namespace:Mars.SP.Machine;assembly=Mars.SP.Machine" xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView" xmlns:twodview="clr-namespace:Mars.SP.Vision.TwoDView;assembly=Mars.SP.Vision.TwoDView" xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                                 mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+
+    <Grid  DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl} }" >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="700"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <ListBox Style="{StaticResource MaterialDesignChoiceChipPrimaryListBox}"  x:Name="RadioButtonGroupChoiceChipPrimary"
+              ItemsSource="{Binding CameraBaseList }"  DisplayMemberPath="Name" SelectedItem="{Binding CurrentCam}" ></ListBox>
+       
+        <TabControl Grid.Row="1" SelectedIndex="0" SelectionChanged="TabControl_SelectionChanged">
+                <TabItem Header="硬件显示" >
+                    <hardwareview:VisionDemoView x:Name="VisionDemo" 
+                               AxisX="{Binding AxisX}"
+                               AxisY="{Binding AxisY}"
+                               AxisZ="{Binding AxisZ}"
+                               AxisR="{Binding AxisR}"
+                               Camera="{Binding CurrentCam}"></hardwareview:VisionDemoView>
+                </TabItem>
+                <TabItem Header="ROI绘制">
+                    <twodview:DrawingObjectsWPF Name="DrawingObj" ></twodview:DrawingObjectsWPF>
+                </TabItem>
+
+            </TabControl>
+        </Grid>
+
+        <ScrollViewer MaxHeight="650" VerticalScrollBarVisibility="Auto"  Grid.Column="1">
+            <TabControl>
+                <TabItem Header="夹爪位置标定">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                        </Grid.RowDefinitions>
+                        <GroupBox Header="相对位置"  Grid.Row="0" Margin="5">
+                            <StackPanel>
+                                <Label Content="{Binding CamRelPosForRotateCenter ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding Gripper1RelPosForCenter ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding Gripper2RelPosForCenter ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding Gripper3RelPosForCenter ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding UpCamTPHoleRelPosForGripper1 ,Mode=TwoWay}"></Label>
+
+                                <Label Content="{Binding Gripper1RelPosForCam ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding Gripper2RelPosForCam ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding Gripper3RelPosForCam ,Mode=TwoWay}"></Label>
+                            </StackPanel>
+                        </GroupBox>
+                        <GroupBox Header="夹爪视觉位置"  Grid.Row="1" Margin="5">
+                            <StackPanel>
+                                <Label Content="{Binding Gripper1VisionPos ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding Gripper2VisionPos ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding Gripper3VisionPos ,Mode=TwoWay}"></Label>
+                            </StackPanel>
+                        </GroupBox>
+                        <machine:ModuleBaseWithCommandDemoView Grid.Row="2" Margin="5" Module="{Binding }"></machine:ModuleBaseWithCommandDemoView>
+                    </Grid>
+                </TabItem>
+              
+                <TabItem Header="点激光位置标定">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                        </Grid.RowDefinitions>
+                        <GroupBox Header="相对位置"  Grid.Row="0" Margin="5">
+                            <StackPanel>
+                                <Label Content="{Binding PointLaser1RelPosForCam ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding PointLaser2RelPosForCam ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding PointLaser3RelPosForCam ,Mode=TwoWay}"></Label>
+
+                                <Label Content="{Binding PointLaser1RelPosForCenter ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding PointLaser2RelPosForCenter ,Mode=TwoWay}"></Label>
+                                <Label Content="{Binding PointLaser3RelPosForCenter ,Mode=TwoWay}"></Label>
+
+                            </StackPanel>
+                        </GroupBox>
+                        <hardwareview:AxisPosCollectionView Grid.Row="1" AxisPosCollections="{Binding LaserCalibAxisPosCollections}"></hardwareview:AxisPosCollectionView>
+                        <wpfcontrollibrary:ParamDataItemListView Grid.Row="2" ParamDataItemCollection="{Binding PointLaserCaibParamDataAndCommandItem.ParamDataItems}" />
+                        <wpfcontrollibrary:MethodButtonListView Grid.Row="3" MethodCommandInfoCollection="{Binding PointLaserCaibParamDataAndCommandItem.MethodCommandInfos}" />
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        
+        </ScrollViewer>
+    </Grid>
+</local:GripperPosCalibModuleView>

@@ -1,0 +1,65 @@
+﻿<local:MWindow x:Class="Mars.SP.MControl.WPFControlLibrary.DynamicSelectorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Mars.SP.MControl.WPFControlLibrary" xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+               mc:Ignorable="d"
+        Title="DynamicSelectorWindow" Height="450" Width="800" WindowStyle="ToolWindow" ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner" x:Name="SelectorWindow">
+
+    <local:MWindow.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="10,3"/>
+            <Setter Property="MinWidth" Value="70"/>
+        </Style>
+    </local:MWindow.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 搜索栏 -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="5">
+            <TextBlock Text="搜索:" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBox x:Name="SearchTextBox" Width="200" 
+                     TextChanged="OnSearchTextChanged"/>
+            <Button Content="刷新" Click="OnRefreshClick" Margin="5,0,0,0"/>
+        </StackPanel>
+
+        <!-- 数据展示区域 - 修复绑定 -->
+        <!-- bonding和后台设置都可以 DisplayMemberPath和SelectedValuePath，为null时相当于没有绑定-->
+        <ListBox x:Name="ItemsListBox" Grid.Row="1" Visibility="{Binding IsShowSimpleDataView, ElementName=SelectorWindow,Converter={StaticResource Boolean2VisibilityConverter }}"
+                 SelectionMode="{Binding SelectionMode, ElementName=SelectorWindow}" 
+                 SelectionChanged="OnSelectionChanged"
+                 DisplayMemberPath="{Binding DisplayMemberPath, ElementName=SelectorWindow}"
+                 SelectedValuePath="{Binding ValueMemberPath ,ElementName=SelectorWindow}">
+            
+        </ListBox>
+        <DataGrid Name="DataGrid1"  Grid.Row="1" Margin="5" ColumnWidth="auto" AutoGenerateColumns="false"  
+                  CanUserSortColumns="False" CanUserDeleteRows="False"  CanUserAddRows="False"  CanUserResizeColumns="False" HeadersVisibility="Column"  EnableRowVirtualization="False" RowHeight="35"
+                  Visibility="{Binding IsShowComplexDataView, ElementName=SelectorWindow,Converter={StaticResource Boolean2VisibilityConverter }}" >
+
+        </DataGrid>
+
+        <!-- 自定义输入区域 -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="5" 
+                    >
+            <!-- 暂时隐藏 -->
+            <TextBlock Text="自定义值:" VerticalAlignment="Center"/>
+            <TextBox x:Name="CustomValueTextBox" Width="200" Margin="5,0"/>
+        </StackPanel>
+
+        <!-- 按钮区域 -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" 
+                    HorizontalAlignment="Right" Margin="5">
+            <Button Content="确定" Click="OnOkClick" IsDefault="True"/>
+            <Button Content="取消" Click="OnCancelClick" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</local:MWindow>

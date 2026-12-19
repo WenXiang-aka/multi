@@ -1,0 +1,121 @@
+﻿<hardware:ConfigUIBase  xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare" 
+             x:Class="Mars.SP.HardwareView.MotionCard.MotionCardConfigView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView.MotionCard"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+             xmlns:inter="http://schemas.microsoft.com/xaml/behaviors" 
+             xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView">
+    <!--<inter:Interaction.Triggers>
+        <inter:EventTrigger EventName="Loaded">
+            <prism:InvokeCommandAction  Command="{Binding LoadedCommand }" TriggerParameterPath="" />
+        </inter:EventTrigger>
+    </inter:Interaction.Triggers>-->
+    <hardware:ConfigUIBase.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Mars.SP.HardwareView;component/Themes/Generic.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <!--<ObjectDataProvider x:Key="ETestTypeProvider" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="hd:EAxisDir"/>
+                    --><!-- 指定枚举类型 --><!--
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>-->
+        </ResourceDictionary>
+     </hardware:ConfigUIBase.Resources>
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Grid.Row="0" Grid.Column="0"  Orientation="Horizontal" HorizontalAlignment="Center">
+            <Label Margin="5" Content="名称：" VerticalAlignment="Center"></Label>
+            <wpfcontrollibrary:MyTextBox Margin="5" Text="{Binding CardName}" IsReadOnly="True"  VerticalAlignment="Center"></wpfcontrollibrary:MyTextBox>
+            <Label Margin="5" Content="卡号：" VerticalAlignment="Center"></Label>
+            <wpfcontrollibrary:MyTextBox Margin="5" Text="{Binding CardNo}" Width="15" IsReadOnly="True"  VerticalAlignment="Center"></wpfcontrollibrary:MyTextBox>
+            <Label Margin="5" Content="配置文件路径：" VerticalAlignment="Center"></Label>
+            <wpfcontrollibrary:MyTextBox Margin="5" Text="{Binding CardConfigPath }" IsReadOnly="True" Width="400" VerticalAlignment="Center"></wpfcontrollibrary:MyTextBox>
+            <CheckBox Margin="5" Content="是否虚拟加载" IsChecked="{Binding IsVisualLoad}" VerticalAlignment="Center"></CheckBox>
+            <Button  Margin="5" Content="..." Click="BtnSelectConfigPath_Click"/>
+            <Button  Margin="5" Content="初始化" Click="BtnIniCard_Click"/>
+            <Button  Margin="5" Content="保存" Click="BtnSave_Click"/>
+        </StackPanel>
+        <hardwareview:MotionCardComponentsConfigView Grid.Row="1" Grid.Column="0"  x:Name="ComponentConfigView" MotionCardBase="{Binding MotionCardBase}" ></hardwareview:MotionCardComponentsConfigView>
+        <!--<materialDesign:Card Grid.Row="1" Grid.Column="0"  >
+            <TabControl materialDesign:ColorZoneAssist.Mode="PrimaryMid" >
+                <TabItem Header="常用参数">
+                    <DataGrid Grid.Row="0" x:Name="AxisConfigForUserDataGrid"  ColumnWidth="auto" CanUserSortColumns="False"  CanUserResizeColumns="False"   CanUserAddRows="False"
+                              AutoGenerateColumns="False"   HeadersVisibility="Column" RowHeaderWidth="60" EnableRowVirtualization="False">
+                    </DataGrid>
+                </TabItem>
+                <TabItem Header="回零参数">
+                    <DataGrid Grid.Row="0" x:Name="AxisCongigForGoHomeDataGrid"  ColumnWidth="auto" CanUserSortColumns="False"   CanUserResizeColumns="False"  CanUserAddRows="False"
+                              AutoGenerateColumns="False"   HeadersVisibility="Column" RowHeaderWidth="60" EnableRowVirtualization="False">
+                    </DataGrid>
+                </TabItem>
+                <TabItem Header="数字量输入输出">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Margin="5" Grid.Column="0" >
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Content="数字量输入" HorizontalAlignment="Center" VerticalAlignment="Center" ></Label>
+                            <DataGrid  Grid.Row="1"   x:Name="DigitalInputParaDataGrid"  ColumnWidth="auto" CanUserSortColumns="False" CanUserResizeColumns="False"  CanUserAddRows="False"
+                                        AutoGenerateColumns="False"   HeadersVisibility="Column" RowHeaderWidth="60" EnableRowVirtualization="False">
+                            </DataGrid>
+                        </Grid>
+                        <Grid Margin="5" Grid.Column="1" >
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Content="数字量输出" HorizontalAlignment="Center"  VerticalAlignment="Center"></Label>
+                            <DataGrid Grid.Row="1" Grid.Column="1" x:Name="DigitalOutputParaDataGrid" ColumnWidth="auto" CanUserSortColumns="False" CanUserAddRows="False"
+                                       AutoGenerateColumns="False"   HeadersVisibility="Column" RowHeaderWidth="60" EnableRowVirtualization="False">
+
+                            </DataGrid>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+                <TabItem Header="模拟量输入输出">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Margin="5" Grid.Column="0" >
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Content="模拟量输入" HorizontalAlignment="Center"  VerticalAlignment="Center"></Label>
+                            <DataGrid Grid.Row="1"  x:Name="AnalogInputParaDataGrid" Grid.ColumnSpan="2" ColumnWidth="auto" CanUserSortColumns="False" CanUserResizeColumns="False"  CanUserAddRows="False"
+                                        AutoGenerateColumns="False"   HeadersVisibility="Column" RowHeaderWidth="60" EnableRowVirtualization="False">
+                            </DataGrid>
+                        </Grid>
+                        <Grid Margin="5" Grid.Column="1" >
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="auto"/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Label Grid.Row="0" Content="模拟量输出" HorizontalAlignment="Center"  VerticalAlignment="Center"></Label>
+                            <DataGrid Grid.Row="1" Grid.Column="1" x:Name="AnalogOutputParaDataGrid" Grid.ColumnSpan="2" ColumnWidth="auto" CanUserSortColumns="False" CanUserAddRows="False"
+                                       AutoGenerateColumns="False"   HeadersVisibility="Column" RowHeaderWidth="60" EnableRowVirtualization="False">
+
+                            </DataGrid>
+                        </Grid>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </materialDesign:Card>-->
+    </Grid>
+</hardware:ConfigUIBase>

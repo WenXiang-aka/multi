@@ -1,0 +1,26 @@
+﻿<Window x:Class="Mars.MainWindow.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Mars.MainWindow"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:mcc="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+        xmlns:lang="clr-namespace:Mars.SP.WPFResocuce.Lang;assembly=Mars.SP.WPFResocuce"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Button Grid.Column="0" x:Name="LoginBtn" Style="{StaticResource MaterialDesignFlatLightBgButton}" Content="{lang:StringResource Test }"  FontSize="15" Height="30" Width="100"
+          Command="{Binding LoginCommand}" ></Button>
+        <mcc:UserControl1 Grid.Column="1"></mcc:UserControl1>
+        <ToggleButton Grid.Column="0" Grid.Row="1" Background="Green" ToolTip="MaterialDesignSwitchAccentToggleButton" IsChecked="True" Cursor="Hand" />
+    </Grid>
+</Window>

@@ -1,0 +1,65 @@
+﻿<UserControl x:Class="Mars.SP.HardwareView.AxisPosCollectionListView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" Name="axisuc">
+    <Grid>
+        <GroupBox  Header="{Binding ElementName=axisuc,Path= AxisPosCollectionList.PosListName}">
+            <Grid>
+                <DataGrid ItemsSource="{Binding ElementName=axisuc,Path= AxisPosCollectionList.AxisPosCollections }"  SelectedItem="{Binding ElementName=axisuc,Path=  CurrentAxisPosList}" Margin="3" AutoGenerateColumns="false"  SelectionMode="Single"
+                       CanUserSortColumns="False"  CanUserAddRows="False" SelectionUnit="FullRow" >
+                    <DataGrid.ContextMenu>
+                        <ContextMenu>
+                            <MenuItem Header="更新坐标" Click="RefershPosMenuItem_Click"></MenuItem>
+                            <MenuItem Header="移动到当前位置" Click="MovePosMenuItem_Click"></MenuItem>
+                            <MenuItem Header="添加" Click="AddPosMenuItem_Click"/>
+                            <MenuItem Header="删除" Click="DelPosMenuItem_Click"/>
+                        </ContextMenu>
+                    </DataGrid.ContextMenu>
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="名称" Binding="{Binding PosName ,Mode=OneWay}" IsReadOnly="True" Width="120"/>
+                        <DataGridTextColumn Binding="{Binding AxisList[0].Pos, StringFormat=F3}"  Width="100">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <!-- 关键：使用 RelativeSource 找到 DataGrid 的数据上下文 -->
+                                    <TextBlock Text="{Binding DataContext.AxisPosCollectionList.AxisPosCollections[0].AxisList[0].AxisName, 
+                                RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding AxisList[1].Pos, StringFormat=F3}"  Width="100">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <!-- 关键：使用 RelativeSource 找到 DataGrid 的数据上下文 -->
+                                    <TextBlock Text="{Binding DataContext.AxisPosCollectionList.AxisPosCollections[0].AxisList[1].AxisName, 
+                                        RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn  Binding="{Binding AxisList[2].Pos, StringFormat=F3}"  Width="100">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <!-- 关键：使用 RelativeSource 找到 DataGrid 的数据上下文 -->
+                                    <TextBlock Text="{Binding DataContext.AxisPosCollectionList.AxisPosCollections[0].AxisList[2].AxisName, 
+                                        RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn  Binding="{Binding AxisList[3].Pos, StringFormat=F3}"  Width="100">
+                            <DataGridTextColumn.HeaderTemplate>
+                                <DataTemplate>
+                                    <!-- 关键：使用 RelativeSource 找到 DataGrid 的数据上下文 -->
+                                    <TextBlock Text="{Binding DataContext.AxisPosCollectionList.AxisPosCollections[0].AxisList[3].AxisName, 
+                                        RelativeSource={RelativeSource AncestorType=DataGrid}}"/>
+                                </DataTemplate>
+                            </DataGridTextColumn.HeaderTemplate>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

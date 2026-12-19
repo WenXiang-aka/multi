@@ -1,0 +1,41 @@
+﻿<wpfcontrollibrary:MUserControl xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+    x:Class="Mars.SP.SLTMachine.DebugView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.SLTMachine" xmlns:machine="clr-namespace:Mars.SP.Machine;assembly=Mars.SP.Machine"
+                                mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" Loaded="MUserControl_Loaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="150"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Grid.Column="0" Grid.RowSpan="2"  BorderThickness="2" BorderBrush="LightGray">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Button x:Name="RecipeBtn" Margin="0,5,0,5" Content="配方" Click="RecipeBtn_Click"></Button>
+                <Button x:Name="SuckCalibBtn" Grid.Row="1" Margin="0,0,0,5" Content="贴膜吸嘴标定" Click="SuckCalibBtn_Click"></Button>
+                <GroupBox Header="模块列表" Grid.Row="2" >
+                    <ListBox Style="{StaticResource MaterialDesignChoiceChipPrimaryListBox}"  Name="ModuleListItemSelected"
+                             ItemsSource="{Binding Modules }"  DisplayMemberPath="DisplayName"  SelectedItem="{Binding Module}" SelectedIndex="-1" >
+                    </ListBox>
+
+                </GroupBox>
+                <machine:StationsDemoView Grid.Row="3" x:Name="StationsDemoView" SelectedStation="{Binding Station }" Stations="{Binding Stations}" ></machine:StationsDemoView>
+            </Grid>
+        </Border>
+        <Button x:Name="SaveBtn" Grid.Row="1" Grid.Column="1" Cursor="Hand"  Click="SaveBtn_Click">保存</Button>
+        <ContentControl Grid.Row="0" Grid.Column="1" x:Name="ContentControl" Content="{Binding MUserControl}" ></ContentControl>
+    </Grid>
+</wpfcontrollibrary:MUserControl>

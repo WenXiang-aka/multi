@@ -1,0 +1,119 @@
+﻿<local:PlanenessInspectionModuleView x:Class="Mars.SP.Machine.PlanenessInspectionModuleDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.Machine" xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary" xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView" xmlns:twodview="clr-namespace:Mars.SP.Vision.TwoDView;assembly=Mars.SP.Vision.TwoDView"
+             mc:Ignorable="d" 
+             d:DesignHeight="1200" d:DesignWidth="1600">
+    <Grid DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl} }" MaxHeight="800" >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.2*"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        
+        <TabControl SelectedIndex="1" SelectionChanged="TabControl_SelectionChanged">
+            <TabItem Header="硬件显示" >
+                <hardwareview:Camera3DSimpleView Name="Camera3DView" >
+
+                </hardwareview:Camera3DSimpleView>
+            </TabItem>
+            <TabItem Header="ROI绘制">
+                <twodview:DrawingObjectsWPF Name="DrawingObj" ></twodview:DrawingObjectsWPF>
+            </TabItem>
+          
+        </TabControl>
+        <ScrollViewer MaxHeight="600"  Grid.Column="1" VerticalScrollBarVisibility="Auto">
+            <Grid  Grid.Column="1" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height ="auto"/>
+                    <RowDefinition Height ="auto"/>
+                    <RowDefinition Height ="auto"/>
+                    <RowDefinition Height ="auto"/>
+                    <RowDefinition Height ="auto"/>
+                    <RowDefinition Height ="auto"/>
+                    <RowDefinition Height ="auto"/>
+                    <RowDefinition Height ="auto"/>
+                </Grid.RowDefinitions>
+                <wpfcontrollibrary:ParamDataAndCommandItemsView Grid.Row="0" ParamDataAndCommandItemCollection="{Binding CommonParamDataAndCommandItem}" ></wpfcontrollibrary:ParamDataAndCommandItemsView>
+                <StackPanel Grid.Row="1">
+                    <Button x:Name="Refresh_DataBtn" Margin="5" Content="重新生成数据" HorizontalAlignment="Left" Click="Refresh_DataBtn_Click"></Button>
+                    <DataGrid ItemsSource="{Binding LineMeasureLaserItemDataList}"  SelectedItem="{Binding CurrentItemData}" Margin="3" AutoGenerateColumns="false"  SelectionMode="Single"
+                          CanUserSortColumns="False"  CanUserAddRows="False" SelectionUnit="FullRow" >
+                        <DataGrid.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="显示2D" Click="Show2DMenuItem_Click"></MenuItem>
+                                <MenuItem Header="显示3D" Click="Show3DRetractMenuItem_Click"></MenuItem>
+                                <MenuItem Header="平面度计算" Click="CalculatePlanenessMenuItem_Click"></MenuItem>
+                            </ContextMenu>
+                        </DataGrid.ContextMenu>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="名称" Binding="{Binding Name ,Mode=OneWay}" IsReadOnly="True" Width="100"/>
+                            <DataGridTemplateColumn Header="开始位置" Width="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding Enble,  UpdateSourceTrigger=PropertyChanged}"></CheckBox>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="开始位置" Width="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <wpfcontrollibrary:MyNumericUpDown Value="{Binding ScanStartPos,  UpdateSourceTrigger=PropertyChanged}" DecimalPlaces="2" Minimum="0" Maximum="99999999"></wpfcontrollibrary:MyNumericUpDown>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTemplateColumn Header="结束位置"  Width="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <wpfcontrollibrary:MyNumericUpDown Value="{Binding ScanEndPos,  UpdateSourceTrigger=PropertyChanged}" DecimalPlaces="2" Minimum="0" Maximum="99999999"></wpfcontrollibrary:MyNumericUpDown>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+
+                            <DataGridTemplateColumn Header="扫描数量"  Width="120">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <wpfcontrollibrary:MyNumericUpDown Value="{Binding ScanNum,  UpdateSourceTrigger=PropertyChanged}" DecimalPlaces="2" Minimum="0" Maximum="99999999" IsReadOnly="True"></wpfcontrollibrary:MyNumericUpDown>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="平面度" Binding="{Binding PlanenessData ,Mode=OneWay}" IsReadOnly="True" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+                <GroupBox Grid.Row="2" Header="基准位置">
+                    <Label Content="{Binding BasePointXYR}"></Label>
+                </GroupBox>
+
+                <GroupBox Grid.Row="3" Header="ROI绘制">
+                    <StackPanel>
+                        <ListBox Style="{StaticResource MaterialDesignChoiceChipPrimaryListBox}" MinHeight="40" MinWidth="100"
+                             ItemsSource="{Binding HDrawRoIList }"  DisplayMemberPath="Name" SelectedItem="{Binding CurrentROI   }" SelectedIndex="-1" >
+                        </ListBox>
+                        <!--<wpfcontrollibrary:ParamView ParamData="{Binding CurrentROI.HDrawObjColor}"></wpfcontrollibrary:ParamView>-->
+                        <StackPanel Orientation="Horizontal">
+                            <Button Margin="5" x:Name="ShowAll" Content="显示全部" Click="ShowAll_Click"></Button>
+                            <Button Margin="5" x:Name="ShowTansObj" Content="显示转换后" Click="ShowTansObj_Click"></Button>
+                            <Button Margin="5" x:Name="DrawObjsClear" Content="清除显示" Click="DrawObjsClear_Click"></Button>
+                        </StackPanel>
+                    </StackPanel>
+                   
+                </GroupBox>
+
+                <local:GetRectCenterByModelAndLineParamSetView  Grid.Row="4" GroupBoxHeader="2D定位算法参数" 
+                                                                    AlgorithmGetFeatureCenter="{Binding CamAlgorParam}"
+                                                                    SaveModelPath="{Binding CamAlgorParamModelPath}"
+                                                                    MHImage="{Binding CurrentImage}"
+                                                                    CreateModelHandler="GetRectCenterByModelAndLineParamSetView_CreateModelHandler"></local:GetRectCenterByModelAndLineParamSetView>
+                <GroupBox Grid.Row="5" Header="3D算法参数">
+                    <wpfcontrollibrary:ParamDataItemListView  ParamDataItemCollection="{Binding MeasurePlanenessParam.Params }"></wpfcontrollibrary:ParamDataItemListView>
+                </GroupBox>
+
+                <Button  Grid.Row="6" Margin="5" x:Name="SaveData_Btn" Content="保存" Click="SaveData_Btn_Click"></Button>
+            </Grid>
+
+        </ScrollViewer>
+    </Grid>
+        
+</local:PlanenessInspectionModuleView>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{785DBEC8-2E11-4F2B-9067-8449DBA43A1A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Mars.SP.MachinePlaneness</RootNamespace>
+    <AssemblyName>Mars.SP.MachinePlaneness</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\..\..\Bin3D\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>..\..\..\Bin3D\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>7.3</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>true</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="halcondotnet, Version=24.11.1.0, Culture=neutral, PublicKeyToken=4973bed59ddbf2b8, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Bin3D\Algorithm\Halcon\halcondotnet.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="HandyControl, Version=3.5.1.0, Culture=neutral, PublicKeyToken=45be8712787a1e5b, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\HandyControl.3.5.1\lib\net48\HandyControl.dll</HintPath>
+    </Reference>
+    <Reference Include="MaterialDesignColors, Version=5.3.0.0, Culture=neutral, PublicKeyToken=df2a72020bd7962a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\MaterialDesignColors.5.3.0\lib\net462\MaterialDesignColors.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Calibration\Mars.SP.Calibration.Core\Mars.SP.Calibration.Core.csproj">
+      <Project>{6d60ebed-6e56-472b-afa8-cfd58cb01426}</Project>
+      <Name>Mars.SP.Calibration.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Calibration\Mars.SP.Calibration.View\Mars.SP.Calibration.View.csproj">
+      <Project>{77833954-7786-4355-ab4d-4ee775c1b88e}</Project>
+      <Name>Mars.SP.Calibration.View</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Calibration\Mars.SP.Calibration\Mars.SP.Calibration.csproj">
+      <Project>{280cf0d0-bf37-48aa-9068-fcfc5c96f844}</Project>
+      <Name>Mars.SP.Calibration</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Control\Mars.SP.MControl.WPFControlLibrary\Mars.SP.MControl.WPFControlLibrary.csproj">
+      <Project>{b67fb2e1-a183-44d4-80be-322908ff7d7f}</Project>
+      <Name>Mars.SP.MControl.WPFControlLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Control\Mars.SP.MControl.WPFUserControlLibrary\Mars.SP.MControl.WPFUserControlLibrary.csproj">
+      <Project>{a27598cc-d1fd-4e94-badb-2906d96d72bd}</Project>
+      <Name>Mars.SP.MControl.WPFUserControlLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Control\Mars.SP.MControl\Mars.SP.MControl.csproj">
+      <Project>{77ae3fee-e3e4-41aa-a925-6b8626227718}</Project>
+      <Name>Mars.SP.MControl</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HardWare\Mars.SP.HardwareView\Mars.SP.HardwareView.csproj">
+      <Project>{918331d1-db8d-40fa-9b68-fb5898c9dd87}</Project>
+      <Name>Mars.SP.HardwareView</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\HardWare\Mars.SP.HardWare\Mars.SP.HardWare.csproj">
+      <Project>{121f3257-d714-4eb2-b609-09cf36f58912}</Project>
+      <Name>Mars.SP.HardWare</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Model\Mars.SP.Common\Mars.SP.Common.csproj">
+      <Project>{68bb9e45-cca6-45c6-93bc-8e3fcccd02c2}</Project>
+      <Name>Mars.SP.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Model\Mars.SP.Core\Mars.SP.Core.csproj">
+      <Project>{15f1f305-241a-402b-b5dd-95be36961b74}</Project>
+      <Name>Mars.SP.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Resocuce\Mars.SP.WPFResocuce\Mars.SP.WPFResocuce.csproj">
+      <Project>{713b4895-1685-4164-a431-4c1ed7371541}</Project>
+      <Name>Mars.SP.WPFResocuce</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Vision\Mars.SP.Vision.Core\Mars.SP.Vision.Core.csproj">
+      <Project>{52cbbf16-08fb-4799-8520-01ea5389cff3}</Project>
+      <Name>Mars.SP.Vision.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Vision\Mars.SP.Vision.Halcon\Mars.SP.Vision.Halcon.csproj">
+      <Project>{56d6648b-bb10-414e-babc-d76fd2e8bad7}</Project>
+      <Name>Mars.SP.Vision.Halcon</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Vision\Mars.SP.Vision.TwoDView\Mars.SP.Vision.TwoDView.csproj">
+      <Project>{15f319e7-c165-4c09-898c-228d4ef18175}</Project>
+      <Name>Mars.SP.Vision.TwoDView</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Mars.SP.Machine.csproj">
+      <Project>{16d6722f-7b4a-4f08-8ac1-591d175fef8f}</Project>
+      <Name>Mars.SP.Machine</Name>
+      <Private>False</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

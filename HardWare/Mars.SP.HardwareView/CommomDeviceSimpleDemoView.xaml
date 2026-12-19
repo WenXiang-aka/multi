@@ -1,0 +1,27 @@
+﻿<wpfcontrollibrary:MUserControl  xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                                 x:Class="Mars.SP.HardwareView.CommomDeviceSimpleDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <local:DeviceState2Brush x:Key="DeviceState2Brush"/>
+    </UserControl.Resources>
+    <WrapPanel DataContext="{Binding Device,  RelativeSource= { RelativeSource AncestorType=UserControl}}">
+        <Button Margin="5" x:Name="DeviceIniBtn" Content="初始化" Click="DeviceIniBtn_Click"></Button>
+        <Button Margin="5" x:Name="DeviceCloseBtn" Content="关闭" Click="DeviceCloseBtn_Click"></Button>
+        <Grid  Margin="0,-8,0,-8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Label Content="状态" HorizontalAlignment="Center" VerticalAlignment="Center"></Label>
+            <TextBlock Grid.Column="1" Text="{Binding DeviceState}"  VerticalAlignment="Center" 
+                Background="{Binding DeviceState, Converter={StaticResource DeviceState2Brush}}"></TextBlock>
+        </Grid>
+        <Button Margin="5" x:Name="ShowDemoViewBtn" Content="详细调试界面" Click="ShowDemoViewBtn_Click"></Button>
+    </WrapPanel>
+</wpfcontrollibrary:MUserControl>

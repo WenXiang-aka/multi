@@ -1,0 +1,57 @@
+<local:AMRGripperModuleView x:Class="Mars.SP.MachineForSLT.AMRGripperModuleDemoView"
+                             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                             xmlns:local="clr-namespace:Mars.SP.MachineForSLT"
+                             xmlns:machine="clr-namespace:Mars.SP.Machine;assembly=Mars.SP.Machine"
+                             xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                             mc:Ignorable="d"
+                             d:DesignHeight="700"
+                             d:DesignWidth="1200">
+
+    <ScrollViewer MaxHeight="650" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto">
+        <Grid DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Button Grid.Row="0" Margin="5" x:Name="ReCreate_Btn" Content="重新生成" Click="ReCreate_Btn_Click"/>
+
+            <GroupBox Grid.Row="1" Header="AMR气缸列表" Margin="5">
+                <machine:CylinderListModuleDemoView Module="{Binding CylinderListModule}"/>
+            </GroupBox>
+
+            <GroupBox Grid.Row="2" Header="AMR夹爪列表" Margin="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <wpfcontrollibrary:ParamDataItemListView ParamDataItemCollection="{Binding GripperListDistancList}"/>
+                    <machine:GripperListModuleDemoView Grid.Row="1" Module="{Binding ServoGripperListModule}"/>
+                </Grid>
+            </GroupBox>
+
+            <GroupBox Grid.Row="3" Header="取放操作" Margin="5">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <wpfcontrollibrary:ParamView ParamData="{Binding InsertOrPullOutIndex}"/>
+                        <Button x:Name="GetProduct_Btn" Margin="5" Content="取料" Click="GetProduct_Btn_Click"/>
+                        <Button x:Name="PutProduct_Btn" Margin="5" Content="放料" Click="PutProduct_Btn_Click"/>
+                    </StackPanel>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="GetAllProduct_Btn" Margin="5" Content="全部取料" Click="GetAllProduct_Btn_Click"/>
+                        <Button x:Name="PutAllProduct_Btn" Margin="5" Content="全部放料" Click="PutAllProduct_Btn_Click"/>
+                        <Button x:Name="RefreshGripperDisDic_Btn" Margin="5" Content="更新距离列表" Click="RefreshGripperDisDic_Btn_Click"/>
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+        </Grid>
+    </ScrollViewer>
+</local:AMRGripperModuleView>

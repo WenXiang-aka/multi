@@ -1,0 +1,87 @@
+﻿<wpfcontrollibrary:MUserControl  xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                                 x:Class="Mars.SP.Calibration.View.SuckerCalibView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.Calibration.View" xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView" xmlns:iocardview="clr-namespace:Mars.SP.HardwareView.IOCardView;assembly=Mars.SP.HardwareView" xmlns:motioncard="clr-namespace:Mars.SP.HardwareView.MotionCard;assembly=Mars.SP.HardwareView" xmlns:machine="clr-namespace:Mars.SP.Machine;assembly=Mars.SP.Machine" xmlns:views="clr-namespace:Mars.SP.HardwareView.IOCardView.Views;assembly=Mars.SP.HardwareView"
+                                 mc:Ignorable="d" 
+             d:DesignHeight="1080" d:DesignWidth="1200" Loaded="MUserControl_Loaded">
+
+    <Grid DataContext="{Binding SuckerCalib, RelativeSource={RelativeSource AncestorType=UserControl} }" VerticalAlignment="Stretch">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="700"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <hardwareview:VisionDemoView x:Name="VisionDemo" Grid.Column="0"
+                                    AxisX="{Binding CameraExCalib.AxisX}"
+                                    AxisY="{Binding CameraExCalib.AxisY}"
+                                    AxisZ="{Binding CameraExCalib.AxisZ}"
+                                    AxisR="{Binding CameraExCalib.AxisR}"
+                                    Camera="{Binding  CameraExCalib.Camera}" VerticalAlignment="Stretch" Height="750" ></hardwareview:VisionDemoView>
+        <ScrollViewer  Grid.Column="1" MaxHeight="1000" VerticalScrollBarVisibility="Auto">
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <GroupBox Header="硬件参数" Margin="5" Grid.Row="0" VerticalAlignment="Stretch">
+                    <StackPanel>
+                        <motioncard:AxisAndPosStackPanelView  AxisPosCollection="{Binding CalibPos}" ></motioncard:AxisAndPosStackPanelView>
+                        <views:DeviceComponentListView  Grid.Row="3"  IOBasesCollection="{Binding DeviceComponents}"/>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="旋转中心标定参数" Grid.Row="1" Margin="5" >
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="50"/>
+                        </Grid.RowDefinitions>
+                        <wpfcontrollibrary:ParamView Grid.Column="0"   ParamData="{ Binding RotationIntervalNum}" ></wpfcontrollibrary:ParamView>
+                        <wpfcontrollibrary:ParamView Grid.Column="1"   ParamData="{ Binding RotationTimeNum}" ></wpfcontrollibrary:ParamView>
+
+                    </Grid>
+                </GroupBox>
+
+                <machine:GetRectCenterByModelAndLineParamSetView GroupBoxHeader="几何中心标定参数"   Grid.Row="2" Margin="5" 
+                                                                 AlgorithmGetFeatureCenter="{Binding AlgorParam}"
+                                                                 ParamDataItemCollection="{Binding AlgorParam.Params}"
+                                                                 SaveModelPath="{Binding AlgorParamModelPath}"
+                                                                 MHImage="{Binding CurrentImage}"
+                                                                 CreateModelHandler="GetRectCenterByModelAndLineParamSetView_CreateModelHandler"/>
+
+                <GroupBox Header="动作操作" Margin="5" Grid.Row="3">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="50"/>
+                        </Grid.RowDefinitions>
+                        <!--<Button Margin="5" Grid.Row="0" Grid.Column="0" x:Name="RecognizeTest_Btn" Content="识别测试" Click="RecognizeTest_Btn_Click"></Button>-->
+                        <Button Margin="5"  Grid.Row="0" Grid.Column="0" x:Name="GeometryCenterCalib_Btn" Content="几何中心标定" Click="GeometryCenterCalib_Btn_Click"></Button>
+                        <Button Margin="5"  Grid.Row="1" Grid.Column="0" x:Name="RotationCenterCalib_Btn" Content="旋转中心标定" Click="RotationCenterCalib_Btn_Click"></Button>
+                        <Button Margin="5"  Grid.Row="1" Grid.Column="1" Name="CalibStopBtn"   Content="停止" Click="CalibStopBtn_Click" />
+                        <Button Margin="5"  Grid.Row="0" Grid.Column="2" Name="SaveProcessDataBtn"   Content="保存过程数据" Click="SaveProcessDataBtn_Click" />
+                        <Button Margin="5"  Grid.Row="1" Grid.Column="2" Name="CalibSave"   Content="保存标定文件" Click="CalibSave_Click" />
+                        <Button Margin="5"  Grid.Row="2" Grid.Column="0" Name="RotationCalibVerifyBtn"   Content="旋转中心验证" Click="RotationCalibVerifyBtn_Click" />
+                        <Button Margin="5"  Grid.Row="2" Grid.Column="1" Name="SaveVerifyDataBtn"   Content="保存验证数据" Click="SaveVerifyDataBtn_Click" />
+                    </Grid>
+
+                </GroupBox>
+                <wpfcontrollibrary:MyPropertyGrid SelectedObject="{Binding }" IsBrowsableShow="True" Grid.Row="6"></wpfcontrollibrary:MyPropertyGrid>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</wpfcontrollibrary:MUserControl>

@@ -1,0 +1,203 @@
+﻿<wpfcontrollibrary:MUserControl  xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                                 x:Class="Mars.SP.Vision.TwoDView.HalconModelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.Vision.TwoDView"
+                                 xmlns:hc="https://handyorg.github.io/handycontrol" 
+                                 xmlns:sys="clr-namespace:System;assembly=mscorlib"
+                                 xmlns:visionCore="clr-namespace:Mars.SP.Vision.Core;assembly=Mars.SP.Vision.Core"
+                                 mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <ObjectDataProvider x:Key="EMetric" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="visionCore:EMetric"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+        <ObjectDataProvider x:Key="ESubpixel" MethodName="GetValues" ObjectType="{x:Type sys:Enum}">
+            <ObjectDataProvider.MethodParameters>
+                <x:Type TypeName="visionCore:ESubpixel"/>
+            </ObjectDataProvider.MethodParameters>
+        </ObjectDataProvider>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="400"/>
+        </Grid.ColumnDefinitions>
+        <local:DrawingObjectsWPF x:Name="MDrawingObjectsWPF"> </local:DrawingObjectsWPF>
+        <TabControl Grid.Column="1" >
+            <TabItem Header="创建模板">
+                <StackPanel >
+                    <GroupBox Header="创建模板参数" Margin="5">
+                        <StackPanel >
+
+                            <!--#region 对比度  -->
+                            <Border BorderThickness="1" BorderBrush="Black">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <wpfcontrollibrary:ParamNumericalWithSlideView x:Name="contrast_highParamView" Grid.Row="0" ParamData="{Binding CreateModelParameter.contrast_high}" ManualOperateChangeValue="contrast_highParamView_ManualOperateChangeValue"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                                    <wpfcontrollibrary:ParamNumericalWithSlideView x:Name="contrast_lowParamView"  Grid.Row="1" ParamData="{Binding CreateModelParameter.contrast_low}" ManualOperateChangeValue="contrast_highParamView_ManualOperateChangeValue"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                                    <ToggleButton Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" VerticalAlignment="Center" Content="自动" IsChecked="{Binding CreateModelParameter.IsAutoContrast}"
+                                                  Style="{StaticResource  MaterialDesignChoiceChipPrimaryOutlineRadioButton}"></ToggleButton>
+                                </Grid>
+                            </Border>
+                            <!--#endregion-->
+
+                            <!--#region 最小组件-->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                </Grid.ColumnDefinitions>
+                                <wpfcontrollibrary:ParamNumericalWithSlideView x:Name="min_sizeParamView" ParamData="{Binding CreateModelParameter.min_size}" ManualOperateChangeValue="min_sizeParamView_ManualOperateChangeValue"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                                <ToggleButton Grid.Column="1" Grid.RowSpan="2" VerticalAlignment="Center" Content="自动" IsChecked="{Binding CreateModelParameter.IsAutoMinSize}"
+                                              Style="{StaticResource  MaterialDesignChoiceChipPrimaryOutlineRadioButton}"></ToggleButton>
+                            </Grid>
+                            <!--#endregion-->
+
+                            <!--#region金字塔等级 -->
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="auto"/>
+                                </Grid.ColumnDefinitions>
+                                <wpfcontrollibrary:ParamNumericalWithSlideView x:Name="num_levelsParamView" ParamData="{Binding CreateModelParameter.num_levels}" ManualOperateChangeValue="num_levelsParamView_ManualOperateChangeValue"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                                <ToggleButton Grid.Column="1" Grid.RowSpan="2" VerticalAlignment="Center" Content="自动" IsChecked="{Binding CreateModelParameter.IsAutoNumLevels}"
+                                              Style="{StaticResource  MaterialDesignChoiceChipPrimaryOutlineRadioButton}"></ToggleButton>
+                            </Grid>
+                            <!--#endregion-->
+
+                            <!--#region  缩放比例 -->
+                            <Border BorderThickness="1" BorderBrush="Black">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+                                        <RowDefinition Height="auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <wpfcontrollibrary:ParamNumericalWithSlideView  Grid.Row="0" ParamData="{Binding CreateModelParameter.scale_row_min}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                                    <wpfcontrollibrary:ParamNumericalWithSlideView  Grid.Row="1" ParamData="{Binding CreateModelParameter.scale_column_min}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                                    <wpfcontrollibrary:ParamNumericalWithSlideView  Grid.Row="2" ParamData="{Binding CreateModelParameter.scale_row_max}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                                    <wpfcontrollibrary:ParamNumericalWithSlideView  Grid.Row="3" ParamData="{Binding CreateModelParameter.scale_column_max}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+
+                                    <ToggleButton Grid.Column="1" Grid.Row="0" Grid.RowSpan="4" VerticalAlignment="Center" Content="绑定" IsChecked="{Binding CreateModelParameter.IsBondingScale}"  
+                                                  Style="{StaticResource  MaterialDesignChoiceChipPrimaryOutlineRadioButton}"></ToggleButton>
+                                </Grid>
+                            </Border>
+                            <!--#endregion-->
+
+                            <!--#region 角度步长-->
+                            <!--<Grid >
+           <Grid.ColumnDefinitions>
+               <ColumnDefinition Width="110"/>
+               <ColumnDefinition Width="60"/>
+               <ColumnDefinition/>
+               <ColumnDefinition  Width="auto"/>
+           </Grid.ColumnDefinitions>
+           <Label Grid.Column="0"  VerticalAlignment="Center" Margin="5">角度步长</Label>
+           <hc:NumericUpDown Minimum="0.06" Maximum="0.5" Grid.Column="1" Margin="5"></hc:NumericUpDown>
+           <Slider Grid.Column="2"  Margin="5"  VerticalAlignment="Center" Style="{StaticResource  MaterialDesignSlider}" Minimum="0" Maximum="500" Value="100"></Slider>
+           <ToggleButton Grid.Column="3" Grid.Row="0" Grid.RowSpan="2" VerticalAlignment="Center" Content="自动" Style="{StaticResource  MaterialDesignChoiceChipPrimaryOutlineRadioButton}"></ToggleButton>
+       </Grid>-->
+                            <!--#region 识别条件-->
+                            <Grid >
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition  Width="60"/>
+                                </Grid.ColumnDefinitions>
+                                <Label Grid.Column="0"  VerticalAlignment="Center" Margin="5">识别条件</Label>
+                                <ComboBox  Grid.Column="1" Margin="5" Grid.ColumnSpan="2" 
+                                           SelectedItem="{Binding CreateModelParameter.metric ,Mode=TwoWay}" ItemsSource="{Binding Source={StaticResource EMetric}}"></ComboBox>
+                            </Grid>
+                            <!--#endregion-->
+
+
+                        </StackPanel>
+                    </GroupBox>
+                    <Button Margin="5" x:Name="CreateModelBtn" Content="创建模板"  Click="CreateModelBtn_Click"></Button>
+                    <Button Margin="5" x:Name="SaveModelBtn" Content="保存模板" Click="SaveModelBtn_Click" ></Button>
+                </StackPanel>
+
+            </TabItem>
+            <TabItem Header="查找模板">
+                <StackPanel>
+                    <GroupBox Header="查找模板参数" Margin="5">
+                        <StackPanel>
+                            <!--#region 起始角度-->
+                            <wpfcontrollibrary:ParamNumericalWithSlideView ParamData="{Binding FindModelParameter.mAngleStart}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                            <!--#endregion-->
+
+                            <!--#region 角度范围-->
+                            <wpfcontrollibrary:ParamNumericalWithSlideView ParamData="{Binding FindModelParameter.mAngleExtent}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                            <!--#endregion-->
+
+                            <!--#region 匹配分数-->
+                            <wpfcontrollibrary:ParamNumericalWithSlideView ParamData="{Binding FindModelParameter.mMinScore}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                            <!--#endregion-->
+
+                            <!--#region 匹配数量-->
+                            <wpfcontrollibrary:ParamNumericalWithSlideView ParamData="{Binding FindModelParameter.mNumMatches}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                            <!--#endregion-->
+
+                            <!--#region 贪婪度-->
+                            <wpfcontrollibrary:ParamNumericalWithSlideView ParamData="{Binding FindModelParameter.mGreediness}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                            <!--#endregion-->
+                            <!--#region 最大重叠-->
+                            <wpfcontrollibrary:ParamNumericalWithSlideView ParamData="{Binding FindModelParameter.mMaxOverlap}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                            <!--#endregion-->
+
+                            <!--#region 最大金字塔等级-->
+                            <wpfcontrollibrary:ParamNumericalWithSlideView ParamData="{Binding FindModelParameter.mLastPyramidLevel}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                            <!--#endregion-->
+
+                            <!--#region 亚像素-->
+                            <Grid >
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="110"/>
+                                    <ColumnDefinition Width="60"/>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition  Width="60"/>
+                                </Grid.ColumnDefinitions>
+                                <!--<wpfcontrollibrary:ParamView  Grid.Row ="0"  Grid.ColumnSpan="2"  ParamData="{ Binding FindModelParameter.mSubpixelEnum}"  Width="220"></wpfcontrollibrary:ParamView>-->
+                                <Label Grid.Column="0"  VerticalAlignment="Center" Margin="5">亚像素</Label>
+                                <ComboBox  Grid.Column="1" Margin="5" Grid.ColumnSpan="2" 
+                                           SelectedItem="{Binding FindModelParameter.mSubpixelEnum.Value ,Mode=TwoWay}" ItemsSource="{Binding Source={StaticResource ESubpixel}}"></ComboBox>
+                            </Grid>
+                            <!--#endregion-->
+
+
+                            <!--#region 结果分数-->
+                            <wpfcontrollibrary:ParamNumericalWithSlideView ParamData="{Binding FindModelParameter.mResultScore}"></wpfcontrollibrary:ParamNumericalWithSlideView>
+                            <!--#endregion-->
+
+                        </StackPanel>
+
+                    </GroupBox>
+                    <Button x:Name="FindModelBtn" Content="查找模板" Click="FindModelBtn_Click"></Button>
+                    <ScrollViewer Height="250" Margin="5">
+                        <TextBlock Text="{Binding ModelResultMessage}" ></TextBlock>
+                    </ScrollViewer>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    
+    </Grid>
+</wpfcontrollibrary:MUserControl>

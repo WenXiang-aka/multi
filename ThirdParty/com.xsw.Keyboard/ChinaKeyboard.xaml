@@ -1,0 +1,338 @@
+﻿<UserControl x:Class="com.xsw.Keyboard.ChinaKeyboard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" Focusable="False" MinHeight="380" MinWidth="1280" BorderBrush="#FFEBEBEB" BorderThickness="1" Loaded="UserControl_Loaded">
+    <!--高度占60%-->
+    <UserControl.Resources>
+        <!--数字、字母按钮样式-->
+        <Style x:Key="RepeatButtonCommonStyle" TargetType="{x:Type RepeatButton}">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Focusable" Value="False"></Setter>
+            <Setter Property="Margin" Value="4"></Setter>
+            <Setter Property="Foreground" Value="Black"></Setter>
+            <Setter Property="FontSize" Value="45"></Setter>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,0" StartPoint="0.5,1">
+                        <GradientStop Color="White" Offset="0"/>
+                        <GradientStop Color="#FFE1E1E1" Offset="0.5"/>
+                        <GradientStop Color="White" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type RepeatButton}">
+                        <Border x:Name="border" BorderBrush="#FFBDBDBD" BorderThickness="1" CornerRadius="10" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="#FFF3F4F5" Offset="0"/>
+                                            <GradientStop Color="#FF919191" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!--单击按钮样式-->
+        <Style x:Key="ButtonSingleBlowStyle" TargetType="{x:Type Button}">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Focusable" Value="False"></Setter>
+            <Setter Property="Margin" Value="4"></Setter>
+            <Setter Property="Foreground" Value="Black"></Setter>
+            <Setter Property="FontSize" Value="35"></Setter>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,0" StartPoint="0.5,1">
+                        <GradientStop Color="White" Offset="0"/>
+                        <GradientStop Color="#FFE1E1E1" Offset="0.5"/>
+                        <GradientStop Color="White" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="border" BorderBrush="#FFBDBDBD" BorderThickness="1" CornerRadius="10" Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="#FFF3F4F5" Offset="0"/>
+                                            <GradientStop Color="#FF919191" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!--功能按钮样式-->
+        <Style x:Key="RepeatButtonFunStyle" TargetType="{x:Type RepeatButton}">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Focusable" Value="False"></Setter>
+            <Setter Property="Margin" Value="4"></Setter>
+            <Setter Property="Foreground" Value="Black"></Setter>
+            <Setter Property="FontSize" Value="42"></Setter>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush EndPoint="0.5,0" StartPoint="0.5,1">
+                        <GradientStop Color="WhiteSmoke" Offset="0"/>
+                        <GradientStop Color="#FFDEDEDE" Offset="0.5"/>
+                        <GradientStop Color="WhiteSmoke" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type RepeatButton}">
+                        <Border x:Name="border" BorderBrush="#FFA3A3A3" BorderThickness="1" CornerRadius="6" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="#FFDEDEDE" Offset="1"/>
+                                            <GradientStop Color="#FFDEDEDE" Offset="0"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="{x:Type ToggleButton}">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                        <Border x:Name="border" BorderBrush="#FF565656" BorderThickness="1" CornerRadius="6">
+                            <Border.Background>
+                                <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                    <GradientStop Color="#FFFFC547" Offset="1"/>
+                                    <GradientStop Color="#FFF77202"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.Foreground="White" TextElement.FontSize="24"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="False">
+                                <Setter Property="Background" TargetName="border">
+                                    <Setter.Value>
+                                        <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
+                                            <GradientStop Color="Gray" Offset="1"/>
+                                            <GradientStop Color="#FF2D2D2D" Offset="0"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!--中文输入字母文本样式-->
+        <Style x:Name="TextBlockResultStyle" TargetType="TextBlock">
+
+        </Style>
+    </UserControl.Resources>
+    <Grid x:Name="gridContent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"></RowDefinition>
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="1" MinWidth="250" MinHeight="220" Margin="0" Background="#FFEBEBEB" >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.5*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="0.5*" />
+            </Grid.ColumnDefinitions>
+            <!--<Line Grid.Row="0" Grid.ColumnSpan="10" StrokeThickness="1" Margin="0" VerticalAlignment="Top" Stroke="#FFEBEBEB" Fill="#FFEBEBEB" 
+                  X1="0" Y1="0" X2="1280" Y2="1" ></Line>-->
+            <!--第0行:中文词组、翻页、关闭键盘按钮-->
+            <Grid Grid.Row="0" Grid.ColumnSpan="10" Background="White" Margin="0,1,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="11*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <!--中文词组选择栏-->
+                <ScrollViewer x:Name="svResult" HorizontalAlignment="Left" Width="1070" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden">
+                    <StackPanel x:Name="spResult" Grid.Column="0" Orientation="Horizontal" Width="auto" HorizontalAlignment="Left">
+                        <TextBlock Text="中华人民共和国" Padding="18,0,18,0" FontSize="37" VerticalAlignment="Center"></TextBlock>
+                        <TextBlock Text="kdjkjdj" Padding="18,0,18,0" FontSize="37" VerticalAlignment="Center"></TextBlock>
+                    </StackPanel>
+                </ScrollViewer>
+                <Button Grid.Column="1" x:Name="btLeft" Click="btLeft_Click" Style="{StaticResource ButtonSingleBlowStyle}" >
+                    <Button.Background>
+                        <ImageBrush ImageSource="Resources/left.png" Stretch="None"/>
+                    </Button.Background>
+                </Button>
+                <Button Grid.Column="2" x:Name="btRight" Click="btRight_Click" Style="{StaticResource ButtonSingleBlowStyle}" >
+                    <Button.Background>
+                        <ImageBrush ImageSource="Resources/right.png" Stretch="None"/>
+                    </Button.Background>
+                </Button>
+                <Button Grid.Column="2" x:Name="btClose" Click="btClose_Click" Style="{StaticResource ButtonSingleBlowStyle}" >
+                    <Button.Background>
+                        <ImageBrush ImageSource="Resources/close.png" Stretch="None"/>
+                    </Button.Background>
+                </Button>
+            </Grid>
+            <!--第一行-->
+            <Grid Grid.Row="1" Grid.ColumnSpan="10" x:Name="grid1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <RepeatButton Grid.Column="0" Content="Q" x:Name="buttonq" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="1" Content="W" x:Name="buttonw" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="2" Content="E" x:Name="buttone" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="3" Content="R" x:Name="buttonr" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="4" Content="T" x:Name="buttont" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="5" Content="Y" x:Name="buttony" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="6" Content="U" x:Name="buttonu" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="7" Content="I" x:Name="buttoni" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="8" Content="O" x:Name="buttono" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="9" Content="P" x:Name="buttonp" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+            </Grid>
+            <!--第二行-->
+            <Grid Grid.Row="2" Grid.ColumnSpan="10" x:Name="grid2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.5*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="0.5*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <RepeatButton Grid.Column="1" Content="A" x:Name="buttona" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="2" Content="S" x:Name="buttons" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="3" Content="D" x:Name="buttond" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="4" Content="F" x:Name="buttonf" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="5" Content="G" x:Name="buttong" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="6" Content="H" x:Name="buttonh" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="7" Content="J" x:Name="buttonj" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="8" Content="K" x:Name="buttonk" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="9" Content="L" x:Name="buttonl" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+            </Grid>
+            <!--第三行-->
+            <Grid Grid.Row="3" Grid.ColumnSpan="10" x:Name="grid3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.5*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="1.5*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <RepeatButton Grid.Column="0" x:Name="btFenCi" Content="分词" Click="btFenCi_Click" Style="{StaticResource RepeatButtonFunStyle}"
+                              Visibility="Hidden">
+                </RepeatButton>
+                <RepeatButton Grid.Column="1" Content="Z" x:Name="buttonz" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="2" Content="X" x:Name="buttonx" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="3" Content="C" x:Name="buttonc" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="4" Content="V" x:Name="buttonv" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="5" Content="B" x:Name="buttonb" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="6" Content="N" x:Name="buttonn" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="7" Content="M" x:Name="buttonm" Click="button_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="8" x:Name="btBackSpace" Click="btBackSpace_Click" Style="{StaticResource RepeatButtonFunStyle}">
+                    <RepeatButton.Background>
+                        <ImageBrush ImageSource="Resources/backspace.png" Stretch="Uniform" Viewbox="0,-0.5,1,2"/>
+                    </RepeatButton.Background>
+                </RepeatButton>
+            </Grid>
+            <!--第四行-->
+            <Grid Grid.Row="4" Grid.ColumnSpan="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.5*"></ColumnDefinition>
+                    <ColumnDefinition Width="1.5*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="2*"></ColumnDefinition>
+                    <ColumnDefinition Width="*"></ColumnDefinition>
+                    <ColumnDefinition Width="1.5*"></ColumnDefinition>
+                    <ColumnDefinition Width="1.5*"></ColumnDefinition>
+                </Grid.ColumnDefinitions>
+                <RepeatButton Grid.Column="0" x:Name="btSymbol" Content=".?#" FontSize="40" Click="btSymbol_Click" Style="{StaticResource RepeatButtonFunStyle}">
+                </RepeatButton>
+                <RepeatButton Grid.Column="1" Content="123" x:Name="btNumber" Click="btNumber_Click" Style="{StaticResource RepeatButtonFunStyle}"/>
+                <RepeatButton Grid.Column="2" Content="，" x:Name="button4" Click="buttonDit_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="3" x:Name="btSpace" Click="btSpace_Click" Style="{StaticResource RepeatButtonCommonStyle}">
+                    <RepeatButton.Background>
+                        <ImageBrush ImageSource="Resources/space.png" Stretch="Uniform" Viewbox="0,-0.9,1,2.5"/>
+                    </RepeatButton.Background>
+                </RepeatButton>
+                <RepeatButton Grid.Column="4" Content="。" x:Name="btFullStop" Click="btFullStop_Click" Style="{StaticResource RepeatButtonCommonStyle}"/>
+                <RepeatButton Grid.Column="5" x:Name="btChina" Click="btChina_Click" Style="{StaticResource RepeatButtonFunStyle}">
+                    <RepeatButton.Background>
+                        <ImageBrush ImageSource="Resources/china.png" Stretch="Uniform" Viewbox="0,-0.09,1,1.16"/>
+                    </RepeatButton.Background>
+                </RepeatButton>
+                <RepeatButton Grid.Column="6" x:Name="btEnter" Click="btEnter_Click" Style="{StaticResource RepeatButtonFunStyle}">
+                    <RepeatButton.Background>
+                        <ImageBrush ImageSource="Resources/enter.png" Stretch="Uniform" Viewbox="0,-0.4,1,1.8"/>
+                    </RepeatButton.Background>
+                </RepeatButton>
+            </Grid>
+        </Grid>
+        <Popup x:Name="popupZhiMu" PopupAnimation="Slide" AllowsTransparency="True" Placement="Top" 
+               PlacementTarget="{Binding ElementName=buttonq}" Height="50" HorizontalOffset="30" VerticalOffset="-82"
+               IsOpen="False" StaysOpen="True">
+            <!--<TextBlock x:Name="tbZhiMu" Text="" Margin="20,0,0,0" FontSize="35" Background="#FFE9EAEE" Padding="15, 0, 5, 2"-->
+            <TextBlock x:Name="tbZhiMu" Text="" Margin="20,0,0,0" FontSize="35" Background="White" Padding="15, 0, 5, 2"
+                   HorizontalAlignment="Left" VerticalAlignment="Stretch" >
+            </TextBlock>
+        </Popup>
+    </Grid>
+</UserControl>

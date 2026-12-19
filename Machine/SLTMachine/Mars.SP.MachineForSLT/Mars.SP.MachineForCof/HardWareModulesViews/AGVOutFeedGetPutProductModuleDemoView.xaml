@@ -1,0 +1,53 @@
+﻿<local:AGVOutFeedGetPutProductModuleView x:Class="Mars.SP.MachineForSLT.AGVOutFeedGetPutProductModuleDemoView"
+                                         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                                         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                                         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                                         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                                         xmlns:local="clr-namespace:Mars.SP.MachineForSLT"
+                                         xmlns:machine="clr-namespace:Mars.SP.Machine;assembly=Mars.SP.Machine"
+                                         xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView"
+                                         mc:Ignorable="d"
+                                         d:DesignHeight="800"
+                                         d:DesignWidth="1500">
+
+    <ScrollViewer MaxHeight="650" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="6" ClipToBounds="True" DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="700"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid Grid.Column="0" ClipToBounds="True">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="600"/>
+                </Grid.RowDefinitions>
+
+                <ListBox x:Name="CameraListBox"
+                         Margin="0,0,0,6"
+                         Style="{StaticResource MaterialDesignChoiceChipPrimaryListBox}"
+                         ItemsSource="{Binding SourceTrayPositionModule.CameraBaseList}"
+                         DisplayMemberPath="Name"
+                         SelectedItem="{Binding SourceTrayPositionModule.CurrentCam, Mode=TwoWay}"/>
+
+                <hardwareview:VisionDemoView x:Name="VisionDemo"
+                                             Grid.Row="1"
+                                             AxisX="{Binding GetPutProductPosModule.AxisX}"
+                                             AxisY="{Binding GetPutProductPosModule.AxisY}"
+                                             AxisZ="{Binding GetPutProductPosModule.AxisZ}"
+                                             Camera="{Binding SourceTrayPositionModule.CurrentCam}"/>
+            </Grid>
+
+            <Grid Grid.Column="1" Margin="5,0,0,0" ClipToBounds="True">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <machine:ModuleBaseWithCommandDemoView x:Name="MainCommandView" Grid.Row="0" HorizontalAlignment="Stretch" VerticalAlignment="Top" ClipToBounds="True"/>
+
+                <machine:ModuleBaseWithCommandDemoView x:Name="PosCommandView" Grid.Row="1" Margin="0,8,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Top" ClipToBounds="True"/>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</local:AGVOutFeedGetPutProductModuleView>

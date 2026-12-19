@@ -1,0 +1,71 @@
+﻿<Window x:Class="Mars.SP.Hardware.MainWindow.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Mars.SP.Hardware.MainWindow"
+        xmlns:hw="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+        xmlns:hcMotionCard="clr-namespace:Mars.SP.HardwareView.MotionCard;assembly=Mars.SP.HardwareView"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <ScrollViewer>
+            <ScrollViewer.ContextMenu>
+                <ContextMenu>
+                    <MenuItem x:Name="AddDeviceMenuItem"  Header="添加" Click="AddDeviceMenuItem_Click"/>
+                    <MenuItem x:Name="DeleteDeviceMenuItem" Header="删除" Click="DeleteDeviceMenuItem_Click"/>
+                    <MenuItem x:Name="DeviceConfigMenuItem" Header="配置" Click="DeviceConfigMenuItem_Click"/>
+                </ContextMenu>
+            </ScrollViewer.ContextMenu>
+            <StackPanel Grid.Row="0">
+                <ItemsControl ItemsSource="{Binding DeviceCollection}" x:Name="ToolDeviceList" >
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Expander Header="{Binding DisplayName}" x:Name="ProductExpander" FontSize="15" IsExpanded="False" >
+                                <ItemsControl x:Name="ToolBoxTaskList" >
+                                    <StackPanel Margin="10,3,3,3" Orientation="Horizontal">
+                                        <RadioButton Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" GroupName="11" DataContext="{Binding}" Content="配置界面" Click="ConfigBtn_Click"/>
+                                        <RadioButton Style="{StaticResource MaterialDesignChoiceChipPrimaryOutlineRadioButton}" GroupName="11" DataContext="{Binding}" Content="调试界面" Click="DemoBtn_Click"/>
+                                        <!--<Button x:Name="ConfigBtn" DataContext="{Binding}" Background="LightGray" BorderBrush="DarkSlateGray" Foreground="Black" Content="配置界面"
+                                                Click="ConfigBtn_Click"  HorizontalContentAlignment="Left" ></Button>
+                                        <Button x:Name="DemoBtn" DataContext="{Binding}" Background="LightGray" BorderBrush="DarkSlateGray"  Foreground="Black" Content="调试界面" 
+                                                Click="DemoBtn_Click" HorizontalContentAlignment="Left" ></Button>-->
+                                    </StackPanel>
+                                </ItemsControl>
+                            </Expander>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!--<TreeView ItemsSource="{Binding DeviceCollection}">
+                    <TreeView.ItemTemplate>
+                        <HierarchicalDataTemplate ItemsSource="{Binding }">
+                            <TreeViewItem Header="{Binding Name}">
+                                <StackPanel>
+                                    <TextBox Text="888"></TextBox>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBox Text="998"></TextBox>
+                                </StackPanel>
+
+                            </TreeViewItem>
+
+                        </HierarchicalDataTemplate>
+                    </TreeView.ItemTemplate>
+                </TreeView>-->
+            </StackPanel>
+        </ScrollViewer>
+
+        <ContentControl  Grid.Column="1" x:Name="ContentControl">
+        </ContentControl>
+    </Grid>
+</Window>

@@ -1,0 +1,66 @@
+﻿<hardware:DemoUIBase  xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+                      x:Class="Mars.SP.HardwareView.Camera3DSimpleView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView" xmlns:HalconDotNet="http://schemas.mvtec.com/halcondotnet"
+                      xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary" 
+                      xmlns:mm="http://materialdesigninxaml.net/winfx/xaml/themes"
+                      xmlns:wpfcontrollibrary1="https://handyorg.github.io/handycontrol"
+                      mc:Ignorable="d" 
+             d:DesignHeight="450">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="40"/> 
+                <RowDefinition Height="50"/>
+            </Grid.RowDefinitions>
+
+            <TabControl x:Name="MyTabControl"  Grid.Row="0">
+                
+                <TabItem Header="2D">
+                    <HalconDotNet:HSmartWindowControlWPF
+                        x:Name="HSmartWindowControl"
+                        Margin="5,5,5,5"
+                        HorizontalAlignment="Stretch"
+                        VerticalAlignment="Stretch">
+                    </HalconDotNet:HSmartWindowControlWPF>
+                </TabItem>
+                <TabItem Header="3D">
+                    <HalconDotNet:HWindowControlWPF
+                           x:Name="MyHWindowControl"
+                           Margin="5,5,5,5"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch">
+                    </HalconDotNet:HWindowControlWPF>
+                </TabItem>
+            </TabControl>
+           
+          
+            <StackPanel Grid.Row="1" Orientation="Horizontal"   DataContext="{Binding LineMeasureLaser, RelativeSource={RelativeSource AncestorType=UserControl}}">
+                <Label Margin="3" VerticalAlignment="Center" Content="采集:" />
+                <ToggleButton x:Name="Snap_ToggleBtn" Width="40" Margin="3" VerticalAlignment="Center" Click="Snap_ToggleBtn_Click" />
+                <Label Margin="3" VerticalAlignment="Center" Content="扫描行数:" />
+                <wpfcontrollibrary:MyNumericUpDown Width="100" Height="30"  Margin="3" VerticalAlignment="Center" HorizontalContentAlignment="Center"  DecimalPlaces="0" Minimum="1" Maximum="99999" Value="{Binding LaserParam.ScanNum}" />
+                <Label Margin="3" VerticalAlignment="Center" Content="回调行数:" />
+                <wpfcontrollibrary:MyNumericUpDown Width="100"  Height="30" Margin="3" VerticalAlignment="Center" HorizontalContentAlignment="Center"  DecimalPlaces="0" Minimum="1" Maximum="99999" Value="{Binding LaserParam.CalBackNum}" />
+                
+                <Button x:Name="SaveImg_Btn"  Width="60" Height="30" Margin="3" Click="SaveImg_Btn_Click" Content="保存" />
+                <!--<ToggleButton x:Name="ThreeD_TwoD_ToggleBtn" Margin="3" VerticalAlignment="Center" 
+                               Content="3D" Style="{StaticResource MaterialDesignFilterChipPrimaryCheckBox}" Click="ThreeD_TwoD_ToggleBtn_Click" />-->
+                
+            </StackPanel>
+            <StackPanel Grid.Row="2" Orientation="Horizontal">
+                <Button x:Name="Read3DDataBtn" Content="读取3D数据" Margin="5,0,10,0" Click="Read3DData_Click"></Button>
+                <ToggleButton x:Name="GrayImageBtn"  Margin="5,0,10,0"  VerticalAlignment="Center" Content="灰度图" Style="{StaticResource MaterialDesignFilterChipPrimaryCheckBox}" />
+                <Button x:Name="Show2DBtn" Width="80" Height="30"  Margin="5,0,10,0"  Click="Show2D_Click" Content="2D显示"/>
+                <ToggleButton x:Name="ThreeD_TwoD_ToggleBtn"  Margin="5,0,10,0"  VerticalAlignment="Center" Content="3D" Style="{StaticResource MaterialDesignFilterChipPrimaryCheckBox}" Click="ThreeD_TwoD_ToggleBtn_Click" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</hardware:DemoUIBase>

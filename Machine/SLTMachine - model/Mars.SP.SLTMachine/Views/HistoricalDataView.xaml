@@ -1,0 +1,22 @@
+﻿<wpfcontrollibrary:MUserControl  xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                                 x:Class="Mars.SP.SLTMachine.HistoricalDataView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.SLTMachine"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <wpfcontrollibrary:MLogView Grid.Column="0"  LogEntries ="{Binding FeedStation.LogEntryCollection}"></wpfcontrollibrary:MLogView>
+        <wpfcontrollibrary:MLogView Grid.Column="1"  LogEntries ="{Binding AttachStation.LogEntryCollection}"></wpfcontrollibrary:MLogView>
+        <wpfcontrollibrary:MLogView Grid.Column="2"  LogEntries ="{Binding ReCheckStation.LogEntryCollection}"></wpfcontrollibrary:MLogView>
+        <wpfcontrollibrary:MLogView Grid.Column="3"  LogEntries ="{Binding StackStation.LogEntryCollection}"></wpfcontrollibrary:MLogView>
+    </Grid>
+</wpfcontrollibrary:MUserControl>

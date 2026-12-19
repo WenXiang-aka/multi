@@ -1,0 +1,73 @@
+﻿<wpfcontrollibrary:MUserControl  xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                                 x:Class="Mars.SP.Vision.TwoDView.DrawingObjectsWPF"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.Vision.TwoDView"
+                                 xmlns:HalconDotNet="http://schemas.mvtec.com/halcondotnet" xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+                                 mc:Ignorable="d" 
+             d:DesignHeight="500" d:DesignWidth="500">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal"   Visibility="{Binding IsShowToolBar,  Converter={ StaticResource  Boolean2VisibilityConverter }}">
+            <ToolBarTray>
+                <ToolBar Style="{StaticResource MaterialDesignToolBar}" ClipToBounds="False" >
+                    <Button x:Name="AddImgBtn" ToolTip="添加图片" Content="{materialDesign:PackIcon Kind=ImageAdd, Size=30}" Click="AddImg_Btn_Click" Padding="5" />
+                    <ToggleButton Style="{StaticResource   MaterialDesignFilterChipPrimaryCheckBox}" Content="掩膜" IsChecked="{Binding IsMask}" ></ToggleButton>
+                    <ListBox x:Name="ToolListBox" Style="{StaticResource  MaterialDesignToolToggleListBox}" SelectionChanged="ToolListBox_SelectionChanged">
+                        <!--<ListBox.ItemTemplate >
+          <DataTemplate>
+              <Button Style="{StaticResource ButtonBaseStyle }">
+                  <Path Data="{ Binding Geometry}" ToolTip="{Binding DisplayName}" Fill="Black" Stretch="Uniform" Height="25" Width="25" ></Path>
+              </Button>
+          </DataTemplate>
+      </ListBox.ItemTemplate>-->
+                        <ListBoxItem x:Name="Rectangle" ToolTip="矩形" PreviewMouseLeftButtonUp="Rectangle_MouseDown">
+                            <Path Data="{StaticResource Rectangle}" Fill="Black" Stretch="Uniform" Height="25" Width="25"></Path>
+                        </ListBoxItem>
+                        <ListBoxItem x:Name="Rectangle2" ToolTip="矩形2" PreviewMouseLeftButtonUp="Rectangle2_MouseDown">
+                            <Path Data="{StaticResource Rectangle2}" Fill="Black" Stretch="Uniform" Height="25" Width="25"></Path>
+                        </ListBoxItem>
+                        <ListBoxItem x:Name="Circle" ToolTip="圆" PreviewMouseLeftButtonUp="Circle_MouseDown">
+                            <Path Data="{StaticResource Circle}" Fill="Black" Stretch="Uniform" Height="25" Width="25"></Path>
+                        </ListBoxItem>
+                        <ListBoxItem x:Name="Ellipse" ToolTip="椭圆" PreviewMouseLeftButtonUp="Ellipse_MouseDown" >
+                            <Path Data="{StaticResource Ellipse}" Fill="Black" Stretch="Uniform" Height="25" Width="25"></Path>
+                        </ListBoxItem>
+                        <ListBoxItem  x:Name="Polygon" ToolTip="多段线" PreviewMouseLeftButtonUp="Polygon_MouseDown">
+                            <Path Data="{StaticResource Polygon}" Fill="Black" Stretch="Uniform" Height="25" Width="25"></Path>
+                        </ListBoxItem>
+                    </ListBox>
+                    
+                    <Button x:Name="Import_Btn" ToolTip="导入" Content="{materialDesign:PackIcon Kind=Import, Size=30}" Click="Import_Btn_Click"></Button>
+                    <Button x:Name="Output_Btn" ToolTip="导出" Content="{materialDesign:PackIcon Kind=Output, Size=30}" Click="Output_Btn_Click"></Button>
+
+                </ToolBar>
+            </ToolBarTray>
+            
+        </StackPanel>
+   
+        <HalconDotNet:HSmartWindowControlWPF x:Name="hSmartWindowControlWPF1" 
+                 Grid.Row="1" 
+                 HorizontalAlignment="Stretch" 
+                 VerticalAlignment="Stretch" 
+                 Margin="5,5,5,5" 
+                                             
+                                              MouseRightButtonDown="hSmartWindowControlWPF1_MouseRightButtonDown"
+                                         MouseLeftButtonUp="hSmartWindowControlWPF1_MouseLeftButtonUp"
+                                   HInitWindow="hSmartWindowControlWPF1_HInitWindow"
+                 >
+            <!--<HalconDotNet:HIconicDisplayObjectWPF IconicObject="{Binding DisplayImage, ElementName=uc}"/>
+            <HalconDotNet:HIconicDisplayObjectWPF IconicObject="{Binding DisplayObj, ElementName=uc}"/>-->
+            <HalconDotNet:HSmartWindowControlWPF.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="删除" x:Name="Del_MeueItem" Click="Del_MeueItem_Click"/>
+                </ContextMenu>
+            </HalconDotNet:HSmartWindowControlWPF.ContextMenu>
+        </HalconDotNet:HSmartWindowControlWPF>
+    </Grid>
+</wpfcontrollibrary:MUserControl>

@@ -1,0 +1,55 @@
+﻿<wpfcontrollibrary:MWindow  xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                            x:Class="Mars.SP.MControl.WPFUserControlLibrary.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Mars.SP.MControl.WPFUserControlLibrary"
+                            xmlns:core="clr-namespace:System;assembly=mscorlib" 
+                            xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+                            xmlns:common="clr-namespace:Mars.SP.Common;assembly=Mars.SP.Common"
+                            mc:Ignorable="d"
+            Title="登录" Height="240" Width="360" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <ResourceDictionary>
+           
+            <core:Double x:Key="Height">35</core:Double>
+            <ObjectDataProvider x:Key="UserEnum" MethodName="GetValues" ObjectType="{x:Type core:Enum}">
+                <ObjectDataProvider.MethodParameters>
+                    <x:Type TypeName="common:EnumUser"/>
+                </ObjectDataProvider.MethodParameters>
+            </ObjectDataProvider>
+        </ResourceDictionary>
+    </Window.Resources>
+  
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center" >
+            <materialDesign:PackIcon Kind="Account" Height="{StaticResource Height}" Width="{StaticResource  Height}" VerticalAlignment="Center" />
+            <ComboBox Style="{StaticResource MaterialDesignFilledComboBox}" materialDesign:HintAssist.Hint="用户选择"  FontSize="11" Background="{StaticResource TextIconBrush}"
+                 Margin="15,0,0,0"  materialDesign:TextFieldAssist.HasClearButton="True" Width="200"  Height="50"
+                 Text="{Binding EnumUser, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"    
+                 SelectedValue="{Binding EnumUser , UpdateSourceTrigger=PropertyChanged}" 
+                 ItemsSource="{Binding Source={StaticResource UserEnum}}" RenderTransformOrigin="0.5,0.5"/>
+        </StackPanel>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+            <materialDesign:PackIcon Kind="Key" Height="{StaticResource Height}" Width="{StaticResource Height}"/>
+            <PasswordBox x:Name="MyPosswordBox" materialDesign:HintAssist.Hint="    输入密码" Style="{StaticResource  MaterialDesignFloatingHintPasswordBox}" FontSize="11"
+                  Margin="15,0,0,0" VerticalAlignment="Center" Height="40" Width="200" />
+        </StackPanel>
+        <Grid  Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition></ColumnDefinition>
+                <ColumnDefinition></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" x:Name="LoginBtn" Style="{StaticResource MaterialDesignFlatLightBgButton}" Content="登录"  FontSize="15" Height="{StaticResource Height}" Width="100"
+                Command="{Binding LoginCommand}" Click="LoginBtn_Click" ></Button>
+            <Button Grid.Column="1" x:Name="CancelBtn" Style="{StaticResource MaterialDesignFlatLightBgButton}" Content="取消"  FontSize="15" Height="{StaticResource Height}" Width="100"
+                Command="{Binding CanCelCommand}" Click="CancelBtn_Click"></Button>
+        </Grid>
+    </Grid>
+</wpfcontrollibrary:MWindow>

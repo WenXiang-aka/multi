@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{918331D1-DB8D-40FA-9B68-FB5898C9DD87}</ProjectGuid>
+    <OutputType>library</OutputType>
+    <RootNamespace>Mars.SP.HardwareView</RootNamespace>
+    <AssemblyName>Mars.SP.HardwareView</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>9.0</LangVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\..\Bin\cs\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>9.0</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>..\..\Bin\cs\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>9.0</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="halcondotnet">
+      <HintPath>..\..\Bin\Algorithm\Halcon\halcondotnet.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="HandyControl, Version=3.5.1.0, Culture=neutral, PublicKeyToken=45be8712787a1e5b, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\HandyControl.3.5.1\lib\net472\HandyControl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MaterialDesignColors, Version=5.3.0.0, Culture=neutral, PublicKeyToken=df2a72020bd7962a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\MaterialDesignColors.5.3.0\lib\net462\MaterialDesignColors.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MaterialDesignThemes.Wpf, Version=5.3.0.0, Culture=neutral, PublicKeyToken=df2a72020bd7962a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\MaterialDesignThemes.5.3.0\lib\net462\MaterialDesignThemes.Wpf.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Bcl.AsyncInterfaces.10.0.1\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=10.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.10.0.1\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Options, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Bin\HardWare\secs\Microsoft.Extensions.Options.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.Xaml.Behaviors, Version=1.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Xaml.Behaviors.Wpf.1.1.135\lib\net462\Microsoft.Xaml.Behaviors.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism, Version=9.0.537.60525, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Core.9.0.537\lib\net47\Prism.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism.Container.Abstractions, Version=9.0.107.57918, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Container.Abstractions.9.0.107\lib\net47\Prism.Container.Abstractions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism.Container.Unity, Version=9.0.107.57918, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Container.Unity.9.0.107\lib\net462\Prism.Container.Unity.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism.Events, Version=9.0.537.60525, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Events.9.0.537\lib\net47\Prism.Events.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism.Unity.Wpf, Version=9.0.537.60525, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Unity.9.0.537\lib\net47\Prism.Unity.Wpf.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism.Wpf, Version=9.0.537.60525, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Wpf.9.0.537\lib\net47\Prism.Wpf.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Secs4Net">
+      <HintPath>..\..\Bin\HardWare\secs\Secs4Net.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Secs4Net.Json">
+      <HintPath>..\..\Bin\HardWare\secs\Secs4Net.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Secs4Net.Sml">
+      <HintPath>..\..\Bin\HardWare\secs\Secs4Net.Sml.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IO.Pipelines, Version=10.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.IO.Pipelines.10.0.1\lib\net462\System.IO.Pipelines.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=10.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Text.Encodings.Web.10.0.1\lib\net462\System.Text.Encodings.Web.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=10.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Text.Json.10.0.1\lib\net462\System.Text.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Windows.Controls.WpfPropertyGrid">
+      <HintPath>..\..\Bin\3rdParty\System.Windows.Controls.WpfPropertyGrid.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="Unity.Abstractions, Version=5.11.7.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Unity.Abstractions.5.11.7\lib\net47\Unity.Abstractions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.11.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Unity.Container.5.11.11\lib\net47\Unity.Container.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AxisPosCollectionListView.xaml.cs">
+      <DependentUpon>AxisPosCollectionListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CommomDeviceSimpleDemoView.xaml.cs">
+      <DependentUpon>CommomDeviceSimpleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="COM\Secs\ViewModel\SecsMessageCollectionViewModel.cs" />
+    <Compile Include="COM\Secs\ViewModel\SecsItemViewModel.cs" />
+    <Compile Include="COM\Secs\ViewModel\SecsMessageViewModel.cs" />
+    <Compile Include="COM\Secs\ViewModel\TreeViewItemViewModel.cs" />
+    <Compile Include="COM\Secs\SecsMessageTreeView.cs" />
+    <Compile Include="COM\Secs\Converters\ReplyExpectedToStringConverter.cs" />
+    <Compile Include="COM\Secs\Converters\SecsMessage2SmlConverter.cs" />
+    <Compile Include="COM\TCPPortDemoView.xaml.cs">
+      <DependentUpon>TCPPortDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DeviceWithCommunicationCommonConfigView.xaml.cs">
+      <DependentUpon>DeviceWithCommunicationCommonConfigView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MotionCard\Views\AxesConfigView .xaml.cs">
+      <DependentUpon>AxesConfigView .xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ServoGripperCard\GripperDemoView.xaml.cs">
+      <DependentUpon>GripperDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardwareCommonConfigView.xaml.cs">
+      <DependentUpon>HardwareCommonConfigView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="IPosCollection.cs" />
+    <Compile Include="LineMeasureLaser\Camera3DSimpleView.xaml.cs">
+      <DependentUpon>Camera3DSimpleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="LineMeasureLaser\LineMeasureLaserDemoView.xaml.cs">
+      <DependentUpon>LineMeasureLaserDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MotionCard\Views\MotionCardComponentsDemoView.xaml.cs">
+      <DependentUpon>MotionCardComponentsDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MotionCard\Views\MotionCardComponentsConfigView.xaml.cs">
+      <DependentUpon>MotionCardComponentsConfigView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PosCollection.cs" />
+    <Compile Include="PosData.cs" />
+    <Compile Include="RectAxis2DRegionView.xaml.cs">
+      <DependentUpon>RectAxis2DRegionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Robot\RobotArmConfigView.xaml.cs">
+      <DependentUpon>RobotArmConfigView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Robot\RobotArmPos.cs" />
+    <Compile Include="Robot\RobotArmDemoView.xaml.cs">
+      <DependentUpon>RobotArmDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Robot\RobotMoveOperateView.xaml.cs">
+      <DependentUpon>RobotMoveOperateView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ServoGripperCard\ServoGripperCardConfigView.xaml.cs">
+      <DependentUpon>ServoGripperCardConfigView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ServoGripperCard\ServoGripperCardDemoView.xaml.cs">
+      <DependentUpon>ServoGripperCardDemoView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="AxisPosCollectionListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="AxisPosCollectionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Camera\CameraCommonConfigView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CommomConfigView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="CommomDeviceSimpleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="COM\TCPPortDemoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="DeviceGroupView\VisionDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Camera\CameraConfigView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Camera\CameraDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Camera\CameraSimpleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="COM\HSMSDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DeviceListStateView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DeviceWithCommunicationCommonConfigView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MotionCard\Views\AxesConfigView .xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="ServoGripperCard\GripperDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="HardwareCommonConfigView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="IOCardView\Views\AIDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="IOCardView\Views\AODemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="IOCardView\Views\DIDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="IOCardView\Views\DODemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="IOCardView\Views\DeviceComponentListView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Light\LightControlDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="COM\ModbusDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="LineMeasureLaser\Camera3DSimpleView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="LineMeasureLaser\LineMeasureLaserDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MotionCard\Views\MotionCardComponentsDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MotionCard\Views\MotionCardComponentsConfigView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MotionCard\AxisAndPosStackPanelView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MotionCard\Views\MultiAxisModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MotionCard\Views\AxisDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MotionCard\Views\MotionCardConfigView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MotionCard\Views\MotionCardDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="PointMeasureLaser\PointMeasureLaserConfigView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="PointMeasureLaser\PointMeasureLaserDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="RectAxis2DRegionView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Robot\RobotArmConfigView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Robot\RobotArmDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Robot\RobotMoveOperateView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ServoGripperCard\ServoGripperCardConfigView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ServoGripperCard\ServoGripperCardDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="AxisPosCollectionView.xaml.cs">
+      <DependentUpon>AxisPosCollectionView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Camera\CameraCommonConfigView.xaml.cs">
+      <DependentUpon>CameraCommonConfigView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CommomConfigView.xaml.cs">
+      <DependentUpon>CommomConfigView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DeviceGroupView\VisionDemoView.xaml.cs">
+      <DependentUpon>VisionDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Camera\CameraConfigView.xaml.cs">
+      <DependentUpon>CameraConfigView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Camera\CameraDemoView.xaml.cs">
+      <DependentUpon>CameraDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Camera\CameraSimpleDemoView.xaml.cs">
+      <DependentUpon>CameraSimpleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControl1.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="01Data\HardWareParam.cs" />
+    <Compile Include="COM\HSMSDemoView.xaml.cs">
+      <DependentUpon>HSMSDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DeviceListStateView.xaml.cs">
+      <DependentUpon>DeviceListStateView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Converters\DeviceState2Brush.cs" />
+    <Compile Include="IOCardView\Views\AIDemoView.xaml.cs">
+      <DependentUpon>AIDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="IOCardView\Views\AODemoView.xaml.cs">
+      <DependentUpon>AODemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="IOCardView\Views\DIDemoView.xaml.cs">
+      <DependentUpon>DIDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="IOCardView\Views\DODemoView.xaml.cs">
+      <DependentUpon>DODemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="IOCardView\DeviceComponentViewTypeTemplateSelector.cs" />
+    <Compile Include="IOCardView\Views\DeviceComponentListView.xaml.cs">
+      <DependentUpon>DeviceComponentListView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="COM\Secs\Converters\Json2SmlConverter.cs" />
+    <Compile Include="Light\LightControlDemoView.xaml.cs">
+      <DependentUpon>LightControlDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="COM\ModbusDemoView.xaml.cs">
+      <DependentUpon>ModbusDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MotionCard\AxisAndPosStackPanelView.xaml.cs">
+      <DependentUpon>AxisAndPosStackPanelView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MotionCard\AxisPos.cs" />
+    <Compile Include="MotionCard\Views\MultiAxisModuleDemoView.xaml.cs">
+      <DependentUpon>MultiAxisModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MotionCard\ViewModels\AxisDemoViewModel.cs" />
+    <Compile Include="MotionCard\ViewModels\MotionCardConfigViewModel.cs" />
+    <Compile Include="MotionCard\ViewModels\MotionCardDemoViewModel.cs" />
+    <Compile Include="MotionCard\Views\AxisDemoView.xaml.cs">
+      <DependentUpon>AxisDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MotionCard\Views\MotionCardConfigView.xaml.cs">
+      <DependentUpon>MotionCardConfigView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MotionCard\Views\MotionCardDemoView.xaml.cs">
+      <DependentUpon>MotionCardDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PointMeasureLaser\PointMeasureLaserConfigView.xaml.cs">
+      <DependentUpon>PointMeasureLaserConfigView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="PointMeasureLaser\PointMeasureLaserDemoView.xaml.cs">
+      <DependentUpon>PointMeasureLaserDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Control\Mars.SP.MControl.WPFControlLibrary\Mars.SP.MControl.WPFControlLibrary.csproj">
+      <Project>{B67FB2E1-A183-44D4-80BE-322908FF7D7F}</Project>
+      <Name>Mars.SP.MControl.WPFControlLibrary</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Control\Mars.SP.MControl.WPFUserControlLibrary\Mars.SP.MControl.WPFUserControlLibrary.csproj">
+      <Project>{a27598cc-d1fd-4e94-badb-2906d96d72bd}</Project>
+      <Name>Mars.SP.MControl.WPFUserControlLibrary</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Control\Mars.SP.MControl\Mars.SP.MControl.csproj">
+      <Project>{77ae3fee-e3e4-41aa-a925-6b8626227718}</Project>
+      <Name>Mars.SP.MControl</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Model\Mars.SP.Common\Mars.SP.Common.csproj">
+      <Project>{68BB9E45-CCA6-45C6-93BC-8E3FCCCD02C2}</Project>
+      <Name>Mars.SP.Common</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Model\Mars.SP.Core\Mars.SP.Core.csproj">
+      <Project>{15F1F305-241A-402B-B5DD-95BE36961B74}</Project>
+      <Name>Mars.SP.Core</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Vision\Mars.SP.Vision.Core\Mars.SP.Vision.Core.csproj">
+      <Project>{52cbbf16-08fb-4799-8520-01ea5389cff3}</Project>
+      <Name>Mars.SP.Vision.Core</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Vision\Mars.SP.Vision.Halcon\Mars.SP.Vision.Halcon.csproj">
+      <Project>{56d6648b-bb10-414e-babc-d76fd2e8bad7}</Project>
+      <Name>Mars.SP.Vision.Halcon</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\Mars.SP.HardWare\Mars.SP.HardWare.csproj">
+      <Project>{121F3257-D714-4EB2-B609-09CF36F58912}</Project>
+      <Name>Mars.SP.HardWare</Name>
+      <Private>False</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Camera\Views\" />
+    <Folder Include="Resources\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\..\packages\MaterialDesignThemes.5.3.0\build\MaterialDesignThemes.targets" Condition="Exists('..\..\packages\MaterialDesignThemes.5.3.0\build\MaterialDesignThemes.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>这台计算机上缺少此项目引用的 NuGet 程序包。使用“NuGet 程序包还原”可下载这些程序包。有关更多信息，请参见 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的文件是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\..\packages\MaterialDesignThemes.5.3.0\build\MaterialDesignThemes.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\MaterialDesignThemes.5.3.0\build\MaterialDesignThemes.targets'))" />
+    <Error Condition="!Exists('..\..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets'))" />
+  </Target>
+  <Import Project="..\..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets" Condition="Exists('..\..\packages\System.ValueTuple.4.6.1\build\net471\System.ValueTuple.targets')" />
+</Project>

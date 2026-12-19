@@ -1,0 +1,42 @@
+﻿<hardware:DemoUIBase  xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+    x:Class="Mars.SP.Machine.SuckerModuleDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.Machine" xmlns:iocardview="clr-namespace:Mars.SP.HardwareView.IOCardView;assembly=Mars.SP.HardwareView" xmlns:views="clr-namespace:Mars.SP.HardwareView.IOCardView.Views;assembly=Mars.SP.HardwareView" xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary" xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+                      mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="400">
+    <ScrollViewer Grid.Column="1" MaxHeight="650" VerticalScrollBarVisibility="Auto">
+        <Grid DataContext="{Binding SuckerModule, RelativeSource={RelativeSource AncestorType=UserControl} }" VerticalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Orientation="Horizontal">
+                <Label Margin="5" Content="吸真空" VerticalAlignment="Center"></Label>
+                <ToggleButton  Margin="5" x:Name="Suck_Btn" Click="Suck_Btn_Click"></ToggleButton>
+                <Label Margin="5" Content="破真空" VerticalAlignment="Center"></Label>
+                <ToggleButton  Margin="5" x:Name="Blow_Btn" Click="Blow_Btn_Click"></ToggleButton>
+                <ToggleButton x:Name="ExpendToggleBtn"  Margin="5" Style="{StaticResource MaterialDesignFlatToggleButton}" >
+                    <materialDesign:PackIcon  Kind="ChevronDoubleDown"  HorizontalAlignment="Center" VerticalAlignment="Center" Height="30" Width="30" />
+                </ToggleButton>
+            </StackPanel>
+            <wpfcontrollibrary:ParamDataItemListView Grid.Row="1" ParamDataItemCollection="{Binding HardWaresAndParams.Params}"/>
+            <Border  Grid.Row="2">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsChecked, ElementName=ExpendToggleBtn}" Value="true">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <views:DeviceComponentListView  IOBasesCollection="{Binding  HardWaresAndParams.DeviceComponents}"/>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</hardware:DemoUIBase>

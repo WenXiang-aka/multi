@@ -1,0 +1,158 @@
+﻿<wpfcontrollibrary:MWindow
+    x:Class="Mars.SP.Machine2510.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:Mars.SP.Machine2510"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary" xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView"
+    Title="苏州善其诺"
+    Width="1920"
+    Height="1080"
+    WindowStartupLocation="CenterScreen"
+    WindowState="Maximized"
+    mc:Ignorable="d">
+    <!--<Window.Resources>
+        <ResourceDictionary>
+            <machine:UserLevel2Visible x:Key="UserLevel2Visible"/>
+        </ResourceDictionary>
+    </Window.Resources>-->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto" />
+            <RowDefinition />
+            <RowDefinition Height="30" />
+        </Grid.RowDefinitions>
+        <materialDesign:ColorZone
+            Grid.Row="0"
+            Padding="2"
+            DockPanel.Dock="Top"
+            Mode="PrimaryMid">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal">
+                    <ToggleButton
+                        x:Name="MenuToggleButton"
+                        AutomationProperties.Name="HamburgerToggleButton"
+                        Click="MenuToggleButton_Click"
+                        IsChecked="False"
+                        Style="{StaticResource MaterialDesignHamburgerToggleButton}" />
+
+                    <Button
+                        x:Name="HomeView_Btn"
+                        Margin="24,0,0,0"
+                        Click="HomeView_Btn_Click"
+                        Content="{materialDesign:PackIcon Kind=Home,
+                                                          Size=24}"
+                        Foreground="{Binding RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}, Path=(TextElement.Foreground)}"
+                        Style="{StaticResource MaterialDesignToolButton}"
+                        ToolTip="Home" />
+
+                    <Button
+                        x:Name="DebugView_Btn"
+                        Margin="16,0,0,0"
+                        Click="DebugView_Btn_Click"
+                        Content="{materialDesign:PackIcon Kind=WrenchOutline,
+                                                          Size=24}"
+                        Foreground="{Binding RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}, Path=(TextElement.Foreground)}"
+                        Style="{StaticResource MaterialDesignToolButton}"
+                        ToolTip="DebugView"
+                        Visibility="{Binding EngineerUser}" />
+
+                    <Button
+                        x:Name="HistoricalDataView_Btn"
+                        Margin="16,0,0,0"
+                        Click="HistoricalDataView_Btn_Click"
+                        Content="{materialDesign:PackIcon Kind=Database,
+                                                          Size=24}"
+                        Foreground="{Binding RelativeSource={RelativeSource AncestorType={x:Type FrameworkElement}}, Path=(TextElement.Foreground)}"
+                        Style="{StaticResource MaterialDesignToolButton}"
+                        ToolTip="HistoricalData" />
+                </StackPanel>
+
+                <materialDesign:PopupBox
+                    DockPanel.Dock="Right"
+                    PlacementMode="BottomAndAlignRightEdges"
+                    StaysOpen="False"
+                    Visibility="{Binding IsShowPopupBoxBtn, Converter={StaticResource Boolean2VisibilityConverter}}">
+
+                    <StackPanel>
+                        <!--<Grid Margin="10">
+                               <Grid.ColumnDefinitions>
+                                   <ColumnDefinition Width="Auto" />
+                                   <ColumnDefinition Width="Auto" />
+                                   <ColumnDefinition Width="Auto" />
+                               </Grid.ColumnDefinitions>
+                               <Grid.RowDefinitions>
+                                   <RowDefinition />
+                                   <RowDefinition />
+                               </Grid.RowDefinitions>
+                               <TextBlock
+                                       Text="Light"
+                                       Margin="0 0 10 0"/>
+                               <ToggleButton
+                                       x:Name="DarkModeToggleButton"
+                                       Click="MenuDarkModeButton_Click"
+                                       Grid.Column="1"/>
+                               <TextBlock
+                                       Text="Dark"
+                                       Margin="10 0 0 0"
+                                       Grid.Column="2"/>
+                               <TextBlock
+                                       Text="Enabled"
+                                       Margin="0 10 10 0"
+                                       Grid.Row="1"/>
+                               <ToggleButton
+                                       x:Name="ControlsEnabledToggleButton"
+                                       Margin="0 10 0 0"
+                                       IsChecked="{Binding ControlsEnabled}"
+                                       Grid.Row="1"
+                                       Grid.Column="1"/>
+                           </Grid>
+
+                           <Separator/>-->
+
+                        <Button
+                            x:Name="ChangeAuthor"
+                            Height="30"
+                            Margin="-5"
+                            VerticalContentAlignment="Center"
+                            Click="ChangeAuthor_Click"
+                            Content="切换角色" />
+
+                        <!--<Button
+                                   Content="Nice Popup"
+                                   Click="MenuPopupButton_OnClick"/>
+
+                           <Button
+                                   Content="Can't Touch This"
+                                   IsEnabled="False"/>-->
+
+                        <!--<Separator/>
+
+                           <Button
+                                   Content="Goodbye"
+                                   Click="MenuPopupButton_OnClick"/>-->
+                    </StackPanel>
+                </materialDesign:PopupBox>
+
+                <TextBlock
+                    Margin="-152,0,0,0"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    AutomationProperties.Name="Material Design In XAML Toolkit"
+                    FontSize="22"
+                    Text="S2510贴膜机上下料通讯" />
+            </DockPanel>
+        </materialDesign:ColorZone>
+        <Grid Grid.Row="1">
+            <!--<ScrollViewer
+                       x:Name="MainScrollViewer"
+                       Grid.Row="1"
+                       materialDesign:ScrollViewerAssist.IsAutoHideEnabled="True" >-->
+            <ContentControl Content="{Binding Content, UpdateSourceTrigger=PropertyChanged, FallbackValue={x:Null}}" DataContext="{Binding CurrentView}" />
+            <!--</ScrollViewer>-->
+        </Grid>
+        <hardwareview:DeviceListStateView Grid.Row="2" Devices="{ Binding DeviceBasesCollection}" ></hardwareview:DeviceListStateView>
+    </Grid>
+</wpfcontrollibrary:MWindow>

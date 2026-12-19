@@ -1,0 +1,45 @@
+﻿<local:MonolayerTrayView x:Class="Mars.SP.Machine.MonolayerTrayDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.Machine" xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                         mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <local:PointFXYConverter  x:Key="PointFXYConverter"/>
+    </UserControl.Resources>
+  
+    <Grid DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl}}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <wpfcontrollibrary:ParamDataItemListView ParamDataItemCollection="{Binding Tray.SimpleParams}" />
+        <Button x:Name="Generate_Btn" Margin="5" Grid.Row="1" Content="生成" Click="Generate_Btn_Click"></Button>
+        <Grid Grid.Row="2" DataContext="{Binding Tray}" Height="650">
+            <DataGrid ItemsSource="{Binding Products}" SelectedItem="{ Binding CurrentProduct}" Margin="3" AutoGenerateColumns="false"  SelectionMode="Single"
+              CanUserSortColumns="False"  CanUserAddRows="False" SelectionUnit="FullRow" >
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="添加" Click="AddMenuItem_Click"></MenuItem>
+                    <MenuItem Header="删除" Click="RemoveMenuItem_Click"></MenuItem>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+            <DataGrid.Columns>
+                    <DataGridTextColumn Header="名称" Binding="{Binding Index}"  Width="120"/>
+                    <DataGridCheckBoxColumn Header="启用" Binding="{Binding IsEnable}" />
+                    <DataGridTextColumn Header="行号" Binding="{Binding RowIndex}"/>
+                    <DataGridTextColumn Header="列号" Binding="{Binding ColIndex}" />
+                    <DataGridTextColumn Header="坐标" Binding="{Binding Position,Converter={StaticResource PointFXYConverter} }"/>
+
+                    <DataGridCheckBoxColumn Header="有产品" Binding="{Binding IsHaveProduct}"/>
+                    <DataGridTextColumn Header="夹爪序号" Binding="{Binding GipperIndex}"/>
+                    <DataGridTextColumn Header="插产品夹爪序号" Binding="{Binding InsertGripperIndex}"/>
+                    <DataGridTextColumn Header="拔产品夹爪序号" Binding="{Binding PullOutGripperIndex}"/>
+                </DataGrid.Columns>
+        </DataGrid>
+        </Grid>
+    </Grid>
+</local:MonolayerTrayView>

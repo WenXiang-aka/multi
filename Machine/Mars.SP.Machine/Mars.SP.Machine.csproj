@@ -1,0 +1,650 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{16D6722F-7B4A-4F08-8AC1-591D175FEF8F}</ProjectGuid>
+    <OutputType>library</OutputType>
+    <RootNamespace>Mars.SP.Machine</RootNamespace>
+    <AssemblyName>Mars.SP.Machine</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x64'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>..\..\Bin\cs\ModulesAndStations\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>9.0</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x64'">
+    <OutputPath>..\..\Bin\cs\ModulesAndStations\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>9.0</LangVersion>
+    <ErrorReport>prompt</ErrorReport>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="halcondotnet">
+      <HintPath>..\..\Bin\Algorithm\Halcon\halcondotnet.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="HandyControl, Version=3.5.1.0, Culture=neutral, PublicKeyToken=45be8712787a1e5b, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\HandyControl.3.5.1\lib\net472\HandyControl.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MaterialDesignColors, Version=5.3.0.0, Culture=neutral, PublicKeyToken=df2a72020bd7962a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\MaterialDesignColors.5.3.0\lib\net462\MaterialDesignColors.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="MaterialDesignThemes.Wpf, Version=5.3.0.0, Culture=neutral, PublicKeyToken=df2a72020bd7962a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\MaterialDesignThemes.5.3.0\lib\net462\MaterialDesignThemes.Wpf.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=10.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Bcl.AsyncInterfaces.10.0.1\lib\net462\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=10.0.0.1, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Extensions.DependencyInjection.Abstractions.10.0.1\lib\net462\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.Xaml.Behaviors, Version=1.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.Xaml.Behaviors.Wpf.1.1.135\lib\net462\Microsoft.Xaml.Behaviors.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism, Version=9.0.537.60525, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Core.9.0.537\lib\net47\Prism.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism.Container.Abstractions, Version=9.0.107.57918, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Container.Abstractions.9.0.107\lib\net47\Prism.Container.Abstractions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism.Container.Unity, Version=9.0.107.57918, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Container.Unity.9.0.107\lib\net462\Prism.Container.Unity.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism.Events, Version=9.0.537.60525, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Events.9.0.537\lib\net47\Prism.Events.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism.Unity.Wpf, Version=9.0.537.60525, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Unity.9.0.537\lib\net47\Prism.Unity.Wpf.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Prism.Wpf, Version=9.0.537.60525, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Prism.Wpf.9.0.537\lib\net47\Prism.Wpf.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Secs4Net, Version=2.4.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Bin\cs\Secs4Net.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Secs4Net.Json, Version=2.4.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Bin\cs\Secs4Net.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Secs4Net.Sml, Version=2.4.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Bin\cs\Secs4Net.Sml.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Memory, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Bin\cs\System.Memory.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Threading.Tasks.Extensions.4.6.3\lib\net462\System.Threading.Tasks.Extensions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="Unity.Abstractions, Version=5.11.7.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Unity.Abstractions.5.11.7\lib\net47\Unity.Abstractions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Container, Version=5.11.11.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Unity.Container.5.11.11\lib\net47\Unity.Container.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="HardWareModules\ConveyMoveTwoDirectionsModule.cs" />
+    <Compile Include="HardWareModules\Tray\MonolayerTrayModule.cs" />
+    <Compile Include="HardWareStations\CommonStationDemoView.xaml.cs">
+      <DependentUpon>CommonStationDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareStations\CommonStation.cs" />
+    <Compile Include="HardWareModules\Tray\PositionTrayMoveModule.cs" />
+    <Compile Include="Converters\PointFXYConverter .cs" />
+    <Compile Include="Views\Tray\MonolayerTrayDemoView.xaml.cs">
+      <DependentUpon>MonolayerTrayDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Tray\PositionTrayMoveModuleDemoView.xaml.cs">
+      <DependentUpon>PositionTrayMoveModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Gripper\GripperListModuleDemoView.xaml.cs">
+      <DependentUpon>GripperListModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\Gripper\GripperListModule.cs" />
+    <Compile Include="Views\ModuleListDemoView.xaml.cs">
+      <DependentUpon>ModuleListDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Gripper\GripperModuleDemoView.xaml.cs">
+      <DependentUpon>GripperModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\Gripper\GripperModule.cs" />
+    <Compile Include="HardWareStations\PlanenessMeasureStation.cs" />
+    <Compile Include="HardWareModules\PlanenessInspectionModule.cs" />
+    <Compile Include="HardWareStations\PlanenessMeasureStationDemoViw.xaml.cs">
+      <DependentUpon>PlanenessMeasureStationDemoViw.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PlanenessInspectionModuleDemoView.xaml.cs">
+      <DependentUpon>PlanenessInspectionModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TricolourLightModules\FourColourLightModule.cs" />
+    <Compile Include="HardWareModules\FeederWithoutAxisPos.cs" />
+    <Compile Include="ModulesHelper.cs" />
+    <Compile Include="HardWareModules\SetOutPutGetInputWithErrCheckModule.cs" />
+    <Compile Include="Views\CylinderListModuleDemoView.xaml.cs">
+      <DependentUpon>CylinderListModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\CylinderListModule.cs" />
+    <Compile Include="Views\CylinderModuleDemoView.xaml.cs">
+      <DependentUpon>CylinderModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Recipe\Recipe.cs" />
+    <Compile Include="Recipe\RecipeManager.cs" />
+    <Compile Include="Recipe\RecipeManagerView.xaml.cs">
+      <DependentUpon>RecipeManagerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="StationsDemoView.xaml.cs">
+      <DependentUpon>StationsDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Attach\AttachFilmSingleCamSingleSuckerModuleDemoView.xaml.cs">
+      <DependentUpon>AttachFilmSingleCamSingleSuckerModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\Attach\AttachFilmSingleCamSingleSuckerModule.cs" />
+    <Compile Include="HardWareModules\Attach\SuckFilmSingleCamSingleSuckerModule.cs" />
+    <Compile Include="GetRectCenterByModelAndLineParamSetView.xaml.cs">
+      <DependentUpon>GetRectCenterByModelAndLineParamSetView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\AttachModuleBase.cs" />
+    <Compile Include="HardWareModules\Attach\AttachFilmModule.cs" />
+    <Compile Include="HardWareModules\Attach\SuckFilmModule.cs" />
+    <Compile Include="ModulesView.xaml.cs">
+      <DependentUpon>ModulesView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareStations\StackStation.cs" />
+    <Compile Include="HardWareStations\StackStationDemoView.xaml.cs">
+      <DependentUpon>StackStationDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MachineInitializationModuleDemoView.xaml.cs">
+      <DependentUpon>MachineInitializationModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\ProductSupplyControlModule.cs" />
+    <Compile Include="Converters\UserLevel2Visible.cs" />
+    <Compile Include="MachineParamManager.cs" />
+    <Compile Include="MachineParamManagerView.xaml.cs">
+      <DependentUpon>MachineParamManagerView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="MachineParamModuleDemoView.xaml.cs">
+      <DependentUpon>MachineParamModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\Communication\MHSMSModule.cs" />
+    <Compile Include="HardWareModules\Communication\ModbusMasterModule.cs" />
+    <Compile Include="HardWareStations\MesStation.cs" />
+    <Compile Include="HardWareStations\MesStationDemoView.xaml.cs">
+      <DependentUpon>MesStationDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Attach\SuckFilmSingleCamSingleSuckerModuleDemoView.xaml.cs">
+      <DependentUpon>SuckFilmSingleCamSingleSuckerModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Communication\MHSMSModuleView.xaml.cs">
+      <DependentUpon>MHSMSModuleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Communication\ModbusMasterModuleView.xaml.cs">
+      <DependentUpon>ModbusMasterModuleView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ModuleBaseWithCommandDemoView.xaml.cs">
+      <DependentUpon>ModuleBaseWithCommandDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Tray\TrayModuleDemoView.xaml.cs">
+      <DependentUpon>TrayModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\SuckerMultiBlowChanelModuleDemoView.xaml.cs">
+      <DependentUpon>SuckerMultiBlowChanelModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="TricolourLightModules\TricolourLightModule.cs" />
+    <Compile Include="TricolourLightModules\TricolourLightModuleDemoView.xaml.cs">
+      <DependentUpon>TricolourLightModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ProductSupplyControlModuleDemoView.xaml.cs">
+      <DependentUpon>ProductSupplyControlModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\StackerModuleDemoView.xaml.cs">
+      <DependentUpon>StackerModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ProductClassifyModuleDemoView.xaml.cs">
+      <DependentUpon>ProductClassifyModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\TransferTrayModuleDemoView.xaml.cs">
+      <DependentUpon>TransferTrayModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CarryModuleDemoView.xaml.cs">
+      <DependentUpon>CarryModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\CarryModule.cs" />
+    <Compile Include="HardWareModules\ProductClassifyModule.cs" />
+    <Compile Include="MachineInitializationModule.cs" />
+    <Compile Include="HardWareModules\TransferTrayModule.cs" />
+    <Compile Include="HardWareModules\StackerModule.cs" />
+    <Compile Include="Views\FeedModuleDemoView.xaml.cs">
+      <DependentUpon>FeedModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MoveCheckModuleDemoView.xaml.cs">
+      <DependentUpon>MoveCheckModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\CarryTrayModuleDemoView.xaml.cs">
+      <DependentUpon>CarryTrayModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ConveyModuleDemoView.xaml.cs">
+      <DependentUpon>ConveyModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareStations\FeedStation.cs" />
+    <Compile Include="HardWareStations\FeedStationDemoView.xaml.cs">
+      <DependentUpon>FeedStationDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\CarryTrayModule.cs" />
+    <Compile Include="HardWareModules\ConveyModule.cs" />
+    <Compile Include="HardWareModules\FeedModule.cs" />
+    <Compile Include="HardWareStations\AttachStation.cs" />
+    <Compile Include="HardWareStations\AttachStationDemoView.xaml.cs">
+      <DependentUpon>AttachStationDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\PointMeasureLaserModule.cs" />
+    <Compile Include="MachineParamModule.cs" />
+    <Compile Include="HardWareModules\MoveCheckModule.cs" />
+    <Compile Include="HardWareModules\VisionCheckModule.cs" />
+    <Compile Include="HardWareStations\ReCheckStation.cs" />
+    <Compile Include="HardWareStations\ReCheckStationDemoView.xaml.cs">
+      <DependentUpon>ReCheckStationDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\VisionCheckModuleDemoView.xaml.cs">
+      <DependentUpon>VisionCheckModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PointMeasureLaserModuleDemoView.xaml.cs">
+      <DependentUpon>PointMeasureLaserModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\Tray\TrayModule.cs" />
+    <Compile Include="Views\Tray\TrayMoveModuleDemoView.xaml.cs">
+      <DependentUpon>TrayMoveModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ModuleBaseDemoView.xaml.cs">
+      <DependentUpon>ModuleBaseDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\SetOutPutGetInputModule.cs" />
+    <Compile Include="StationManager.cs" />
+    <Compile Include="Views\SuckerModuleDemoView.xaml.cs">
+      <DependentUpon>SuckerModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\FeederModuleDemoView.xaml.cs">
+      <DependentUpon>FeederModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\AttachModuleDemoView.xaml.cs">
+      <DependentUpon>AttachModuleDemoView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="HardWareModules\FeederModule.cs" />
+    <Compile Include="HardWareModules\AttachModule.cs" />
+    <Compile Include="HardWareModules\AxesMoveModule.cs" />
+    <Compile Include="HardWareModules\CylinderModule.cs" />
+    <Compile Include="HardwareModuleBase.cs" />
+    <Compile Include="HardWareModules\SuckerModule.cs" />
+    <Compile Include="Station.cs" />
+    <Compile Include="HardWareModules\SuckerMultiBlowChanelModule.cs" />
+    <Compile Include="HardWareModules\Tray\TrayMoveModule.cs" />
+    <Page Include="HardWareStations\CommonStationDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Tray\MonolayerTrayDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Tray\PositionTrayMoveModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Gripper\GripperListModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ModuleListDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Gripper\GripperModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="HardWareStations\PlanenessMeasureStationDemoViw.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\PlanenessInspectionModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\CylinderListModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\CylinderModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Recipe\RecipeManagerView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="StationsDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Attach\AttachFilmSingleCamSingleSuckerModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="GetRectCenterByModelAndLineParamSetView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ModulesView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="HardWareStations\StackStationDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MachineInitializationModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MachineParamManagerView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MachineParamModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="HardWareStations\MesStationDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Attach\SuckFilmSingleCamSingleSuckerModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Communication\MHSMSModuleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Communication\ModbusMasterModuleView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ModuleBaseWithCommandDemoView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Views\Tray\TrayModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SuckerMultiBlowChanelModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="TricolourLightModules\TricolourLightModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ProductSupplyControlModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\StackerModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ProductClassifyModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\TransferTrayModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\CarryModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FeedModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MoveCheckModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\CarryTrayModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ConveyModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="HardWareStations\FeedStationDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="HardWareStations\AttachStationDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="HardWareStations\ReCheckStationDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\VisionCheckModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\PointMeasureLaserModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Tray\TrayMoveModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ModuleBaseDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\SuckerModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\FeederModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\AttachModuleDemoView.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Themes\Generic.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="Helper\CalibHelper.cs" />
+    <Compile Include="CustomControl1.cs">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Helper\HardWareHelper.cs" />
+    <Compile Include="IModule.cs" />
+    <Compile Include="ModuleManager.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Control\Mars.SP.MControl.WPFControlLibrary\Mars.SP.MControl.WPFControlLibrary.csproj">
+      <Project>{b67fb2e1-a183-44d4-80be-322908ff7d7f}</Project>
+      <Name>Mars.SP.MControl.WPFControlLibrary</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Control\Mars.SP.MControl.WPFUserControlLibrary\Mars.SP.MControl.WPFUserControlLibrary.csproj">
+      <Project>{a27598cc-d1fd-4e94-badb-2906d96d72bd}</Project>
+      <Name>Mars.SP.MControl.WPFUserControlLibrary</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Control\Mars.SP.MControl\Mars.SP.MControl.csproj">
+      <Project>{77ae3fee-e3e4-41aa-a925-6b8626227718}</Project>
+      <Name>Mars.SP.MControl</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\HardWare\Mars.SP.HardwareView\Mars.SP.HardwareView.csproj">
+      <Project>{918331d1-db8d-40fa-9b68-fb5898c9dd87}</Project>
+      <Name>Mars.SP.HardwareView</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\HardWare\Mars.SP.HardWare\Mars.SP.HardWare.csproj">
+      <Project>{121f3257-d714-4eb2-b609-09cf36f58912}</Project>
+      <Name>Mars.SP.HardWare</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Model\Mars.SP.Common\Mars.SP.Common.csproj">
+      <Project>{68bb9e45-cca6-45c6-93bc-8e3fcccd02c2}</Project>
+      <Name>Mars.SP.Common</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Model\Mars.SP.Core\Mars.SP.Core.csproj">
+      <Project>{15f1f305-241a-402b-b5dd-95be36961b74}</Project>
+      <Name>Mars.SP.Core</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Resocuce\Mars.SP.WPFResocuce\Mars.SP.WPFResocuce.csproj">
+      <Project>{713b4895-1685-4164-a431-4c1ed7371541}</Project>
+      <Name>Mars.SP.WPFResocuce</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Vision\Mars.SP.Vision.Core\Mars.SP.Vision.Core.csproj">
+      <Project>{52cbbf16-08fb-4799-8520-01ea5389cff3}</Project>
+      <Name>Mars.SP.Vision.Core</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Vision\Mars.SP.Vision.Halcon\Mars.SP.Vision.Halcon.csproj">
+      <Project>{56d6648b-bb10-414e-babc-d76fd2e8bad7}</Project>
+      <Name>Mars.SP.Vision.Halcon</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Vision\Mars.SP.Vision.TwoDView\Mars.SP.Vision.TwoDView.csproj">
+      <Project>{15F319E7-C165-4C09-898C-228D4EF18175}</Project>
+      <Name>Mars.SP.Vision.TwoDView</Name>
+      <Private>False</Private>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="CommonModules\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\..\packages\MaterialDesignThemes.5.3.0\build\MaterialDesignThemes.targets" Condition="Exists('..\..\packages\MaterialDesignThemes.5.3.0\build\MaterialDesignThemes.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>这台计算机上缺少此项目引用的 NuGet 程序包。使用“NuGet 程序包还原”可下载这些程序包。有关更多信息，请参见 http://go.microsoft.com/fwlink/?LinkID=322105。缺少的文件是 {0}。</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\..\packages\MaterialDesignThemes.5.3.0\build\MaterialDesignThemes.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\MaterialDesignThemes.5.3.0\build\MaterialDesignThemes.targets'))" />
+  </Target>
+  <PropertyGroup>
+    <PostBuildEvent>copy "$(TargetPath)" "$(SolutionDir)Bin3D\cs\ModulesAndStations\"</PostBuildEvent>
+  </PropertyGroup>
+</Project>

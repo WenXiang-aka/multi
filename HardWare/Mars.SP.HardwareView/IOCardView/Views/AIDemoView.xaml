@@ -1,0 +1,19 @@
+﻿<UserControl x:Class="Mars.SP.HardwareView.IOCardView.AIDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView.IOCardView"
+             xmlns:hc="https://handyorg.github.io/handycontrol" xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+             mc:Ignorable="d" 
+             >
+    <Grid DataContext="{Binding AnalogInput, RelativeSource={RelativeSource AncestorType=UserControl} }">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <Label Grid.Column="0" Margin="10" VerticalAlignment="Center" Content="{Binding Name}"></Label>
+        <wpfcontrollibrary:MyNumericUpDown  Grid.Column="1" Margin="10"  Width="100" Height="30" HorizontalContentAlignment="Center" 
+                Value="{Binding Value}" Minimum="-100000" Maximum="100000"  DecimalPlaces="3" IsEnabled="False" ></wpfcontrollibrary:MyNumericUpDown>
+    </Grid>
+</UserControl>

@@ -1,0 +1,81 @@
+﻿<hardware:DemoUIBase  xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+                      x:Class="Mars.SP.MachineForCof.MachineInitializationMachineForSLTDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.MachineForCof" xmlns:machine="clr-namespace:Mars.SP.Machine;assembly=Mars.SP.Machine" xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView" xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                      mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <ScrollViewer MaxHeight="900">
+        <Grid DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl} }">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <GroupBox Header="Tape参数" Margin="5">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <wpfcontrollibrary:ParamDataItemListView ParamDataItemCollection="{Binding Tape.ParamDatas}"/>
+                  
+                </Grid>
+             
+            
+            </GroupBox>
+            <GroupBox Header="贴膜站1安全参数" Margin="5" Grid.Row="1">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <WrapPanel>
+                        <hardwareview:RectAxis2DRegionView Margin="5" RectAxis2DRegion="{Binding SafePosDataForCofAttach1.FeederSafeRegion}"></hardwareview:RectAxis2DRegionView>
+                        <hardwareview:RectAxis2DRegionView Margin="5" RectAxis2DRegion="{Binding SafePosDataForCofAttach1.MiddleSafeRegion}"></hardwareview:RectAxis2DRegionView>
+                        <hardwareview:RectAxis2DRegionView Margin="5" RectAxis2DRegion="{Binding SafePosDataForCofAttach1.TapeSafeRegion}"></hardwareview:RectAxis2DRegionView>
+                    </WrapPanel>
+                    <hardwareview:AxisPosCollectionView Grid.Row="1" AxisPosCollections="{Binding SafePosDataForCofAttach1.SafeAxisCollection}"></hardwareview:AxisPosCollectionView>
+                    <StackPanel Grid.Row="2" Margin="5" Orientation="Horizontal">
+                        <Button Grid.Row="2" Margin="5" x:Name="HandleSafe1Pos1" Content="回安全位置1" Click="HandleSafe1Pos_Click"></Button>
+                        <Button  Margin="5" x:Name="HandleSafePos1" Content="回安全位置2" Click="HandleSafePos2_Click"></Button>
+                        <Button  Margin="5" x:Name="StopButton1" Content="停止" Click="StopButton1_Click"></Button>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+            <GroupBox Header="贴膜站2安全参数" Margin="5" Grid.Row="2">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                        <RowDefinition Height="auto"/>
+                    </Grid.RowDefinitions>
+                    <WrapPanel>
+                        <hardwareview:RectAxis2DRegionView Margin="5" RectAxis2DRegion="{Binding SafePosDataForCofAttach2.FeederSafeRegion}"></hardwareview:RectAxis2DRegionView>
+                        <hardwareview:RectAxis2DRegionView Margin="5" RectAxis2DRegion="{Binding SafePosDataForCofAttach2.MiddleSafeRegion}"></hardwareview:RectAxis2DRegionView>
+                        <hardwareview:RectAxis2DRegionView Margin="5" RectAxis2DRegion="{Binding SafePosDataForCofAttach2.TapeSafeRegion}"></hardwareview:RectAxis2DRegionView>
+                    </WrapPanel>
+                    <hardwareview:AxisPosCollectionView Grid.Row="1" AxisPosCollections="{Binding SafePosDataForCofAttach2.SafeAxisCollection}"></hardwareview:AxisPosCollectionView>
+                    <StackPanel Grid.Row="2" Margin="5" Orientation="Horizontal">
+                        <Button Grid.Row="2" Margin="5" x:Name="HandleSafe1Pos2" Content="回安全位置1"  Click="HandleSafe1Pos_Click"></Button>
+                        <Button  Margin="5" x:Name="HandleSafePos2" Content="回安全位置2" Click="HandleSafePos2_Click"></Button>
+                        <Button  Margin="5" x:Name="StopButton2" Content="停止" Click="StopButton1_Click"></Button>
+                    </StackPanel>
+                </Grid>
+                
+            </GroupBox>
+            
+            <machine:ModuleBaseDemoView Module="{Binding}" Grid.Row="3"></machine:ModuleBaseDemoView>
+            <StackPanel Grid.Row="3" Orientation="Horizontal">
+                <Button Content="弹窗测试" x:Name="windowTest" Click="windowTest_Click"></Button>
+            </StackPanel>
+            
+        </Grid>
+    </ScrollViewer>
+
+</hardware:DemoUIBase>

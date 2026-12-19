@@ -1,0 +1,86 @@
+﻿<local:GripperModuleView x:Class="Mars.SP.Machine.GripperModuleDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.Machine" xmlns:views="clr-namespace:Mars.SP.HardwareView.IOCardView.Views;assembly=Mars.SP.HardwareView" xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                         mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl} }">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+            <GroupBox Header="通用参数" Padding="0">
+                <wpfcontrollibrary:ParamDataItemListView Grid.Row="0" ParamDataItemCollection="{Binding HardWaresAndParams.Params}"/>
+            </GroupBox>
+            <GroupBox Header="伸出位置参数"  Grid.Row="1" Padding="0">
+                <WrapPanel Orientation="Horizontal">
+                    <wpfcontrollibrary:ParamView ParamData="{ Binding StretchMoveType}"></wpfcontrollibrary:ParamView>
+                    <Button Content="更新坐标" Margin="5" x:Name="StretchPosMoveParamGetCurrentPos" Click="StretchPosMoveParamGetCurrentPos_Click"></Button>
+                    <Button x:Name="MoveStretchPosBtn" Margin="5" Content="到伸出位置" Click="MoveStretchPosBtn_Click"></Button>
+                    <Button x:Name="GoHomeBtn" Margin="5" Content="回零" Click="GoHomeBtn_Click"></Button>
+                    <wpfcontrollibrary:ParamDataItemListView ParamDataItemCollection="{Binding StretchPosMoveParam.Params}" Visibility="{Binding IsStretchMoveAbs, Converter={StaticResource Boolean2VisibilityConverter}}"></wpfcontrollibrary:ParamDataItemListView>
+                    <wpfcontrollibrary:ParamDataItemListView ParamDataItemCollection="{Binding StretchPosPushParam.Params}" Visibility="{Binding IsStretchMovePush, Converter={StaticResource Boolean2VisibilityConverter}}"></wpfcontrollibrary:ParamDataItemListView>
+                </WrapPanel>
+            </GroupBox>
+            <GroupBox Header="缩回位置参数" Grid.Row="2" Padding="0">
+                <WrapPanel Orientation="Horizontal">
+                    <wpfcontrollibrary:ParamView ParamData="{ Binding RetractMoveType}"></wpfcontrollibrary:ParamView>
+                    <Button Content="更新坐标" Margin="5" x:Name="RetractPosMoveParamGetCurrentPos" Click="RetractPosMoveParamGetCurrentPos_Click"></Button>
+                    <Button x:Name="MoveRetractPosBtn" Margin="5" Content="到缩回位置" Click="MoveRetractPosBtn_Click"></Button>
+                    <wpfcontrollibrary:ParamDataItemListView ParamDataItemCollection="{Binding RetractPosMoveParam.Params}" Visibility="{Binding IsRetractMoveAbs, Converter={StaticResource Boolean2VisibilityConverter}}"></wpfcontrollibrary:ParamDataItemListView>
+                    <wpfcontrollibrary:ParamDataItemListView ParamDataItemCollection="{Binding RetractPosPushParam.Params}" Visibility="{Binding IsRetractMovePush, Converter={StaticResource Boolean2VisibilityConverter}}"></wpfcontrollibrary:ParamDataItemListView>
+                </WrapPanel>
+            </GroupBox>
+            <GroupBox Header="附加位置参数" Grid.Row="3" Padding="0">
+                <ItemsControl ItemsSource="{Binding ExGripperPosParamCollection}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <VirtualizingStackPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <GroupBox Header="{Binding PosName}">
+                                <WrapPanel Orientation="Horizontal">
+                                    <wpfcontrollibrary:ParamView ParamData="{ Binding MoveType}"></wpfcontrollibrary:ParamView>
+                                    <Button Content="更新坐标" Margin="5"  x:Name="PosMoveParamGetCurrentPos" Command="{Binding GetCurrentPosCommand}"></Button>
+                                    <Button Content="运动到此位置"  x:Name="MovePosBtn" Margin="5" Command="{Binding MoveToCommand}"></Button>
+                                    <wpfcontrollibrary:ParamDataItemListView ParamDataItemCollection="{Binding PosMoveParam.Params}" Visibility="{Binding IsMoveAbs, Converter={StaticResource Boolean2VisibilityConverter}}"></wpfcontrollibrary:ParamDataItemListView>
+                                    <wpfcontrollibrary:ParamDataItemListView ParamDataItemCollection="{Binding PosPushParam.Params}" Visibility="{Binding IsMovePush, Converter={StaticResource Boolean2VisibilityConverter}}"></wpfcontrollibrary:ParamDataItemListView>
+                                </WrapPanel>
+                            </GroupBox>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </GroupBox>
+        </Grid>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Cursor="">
+            <ToggleButton x:Name="ExpendToggleBtn"  Margin="5" Style="{StaticResource MaterialDesignFlatToggleButton}" >
+                <materialDesign:PackIcon  Kind="ChevronDoubleDown"  HorizontalAlignment="Center" VerticalAlignment="Center" Height="30" Width="30" />
+            </ToggleButton>
+        </StackPanel>
+        <Border  Grid.Row="2">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsChecked, ElementName=ExpendToggleBtn}" Value="true">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <views:DeviceComponentListView  IOBasesCollection="{Binding  HardWaresAndParams.DeviceComponents}"/>
+        </Border>
+    </Grid>
+</local:GripperModuleView>

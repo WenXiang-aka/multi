@@ -1,0 +1,36 @@
+﻿<hardware:DemoUIBase  xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+                      x:Class="Mars.SP.StickingFilmMachine.RecipeManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.StickingFilmMachine"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="200"/>
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <StackPanel Orientation="Horizontal">
+                <Label VerticalAlignment="Center">当前配方:</Label>
+                <TextBlock VerticalAlignment="Center" IsEnabled="False" Text="{Binding CurrentRecipe.Name}"></TextBlock>
+            </StackPanel>
+            <ListBox Grid.Row="1" Style="{StaticResource  MaterialDesignNavigationPrimaryListBox}" ItemsSource="{Binding Recipes}" DisplayMemberPath="Name"
+                     SelectedItem="{Binding CurrentRecipe}"></ListBox>
+      
+        </Grid>
+        <StackPanel Grid.Column="1">
+            <Button Margin="10" x:Name="AddBtn" Content="添加" Click="AddBtn_Click"></Button>
+            <Button Margin="10" x:Name="DelBtn" Content="删除" Click="DelBtn_Click"></Button>
+            <Button Margin="10" x:Name="CopyBtn" Content="复制" Click="CopyBtn_Click"></Button>
+            <Button Margin="10" x:Name="ReNameBtn" Content="重命名" Click="ReNameBtn_Click"></Button>
+            <Button Margin="10" x:Name="LoadCurrentRecipe" Content="加载当前配方" Click="LoadCurrentRecipe_Click"></Button>
+        </StackPanel>
+    </Grid>
+</hardware:DemoUIBase>

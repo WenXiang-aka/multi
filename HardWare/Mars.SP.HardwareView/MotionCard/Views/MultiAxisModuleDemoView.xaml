@@ -1,0 +1,193 @@
+﻿<hardware:DeviceUIBase  xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare" x:Class="Mars.SP.HardwareView.MotionCard.MultiAxisModuleDemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView.MotionCard"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:hc="https://handyorg.github.io/handycontrol" xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                        mc:Ignorable="d" 
+             d:DesignHeight="180" d:DesignWidth="500">
+    <Grid DataContext="{Binding  RelativeSource={RelativeSource AncestorType=UserControl} }" >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="150"/>
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="MoveBtn" Grid.Row="0" Grid.Column="0" Visibility="{Binding AxisR, Converter={StaticResource Object2VisibilityConverter}}" Background="LightGray" BorderBrush="LightGray" Height="50" Width="50" 
+                    ToolTip="R+" PreviewMouseLeftButtonDown="MoveBtn_Click" PreviewMouseLeftButtonUp="MoveBtn_PreviewMouseLeftButtonUp">
+                <materialDesign:PackIcon HorizontalAlignment="Center" VerticalAlignment="Center"  Kind="ArrowULeftBottom" Width="40" Height="40" Margin="-10"/>
+            </Button>
+            <Button Grid.Row="0" Grid.Column="1" Visibility="{Binding AxisY, Converter={StaticResource Object2VisibilityConverter}}"  Background="LightGray" BorderBrush="LightGray" Height="50" Width="50"
+                     ToolTip="Y+" PreviewMouseLeftButtonDown="MoveBtn_Click" PreviewMouseLeftButtonUp="MoveBtn_PreviewMouseLeftButtonUp">
+                <materialDesign:PackIcon HorizontalAlignment="Center" VerticalAlignment="Center"  Kind="ChevronUp" Width="50" Height="50" Margin="-10"/>
+            </Button>
+            <Button Grid.Row="0" Grid.Column="2"  Visibility="{Binding AxisZ, Converter={StaticResource Object2VisibilityConverter}}" Background="LightGray" BorderBrush="LightGray" Height="50" Width="50"
+                     ToolTip="Z+" PreviewMouseLeftButtonDown="MoveBtn_Click" PreviewMouseLeftButtonUp="MoveBtn_PreviewMouseLeftButtonUp">
+                <materialDesign:PackIcon HorizontalAlignment="Center" VerticalAlignment="Center"  Kind="ChevronDoubleUp" Width="50" Height="50" Margin="-10"/>
+            </Button>
+
+            <Button Grid.Row="1" Grid.Column="0" Visibility="{Binding AxisX, Converter={StaticResource Object2VisibilityConverter}}" Background="LightGray" BorderBrush="LightGray" Height="50" Width="50"
+                     ToolTip="X-" PreviewMouseLeftButtonDown="MoveBtn_Click" PreviewMouseLeftButtonUp="MoveBtn_PreviewMouseLeftButtonUp">
+                <materialDesign:PackIcon HorizontalAlignment="Center" VerticalAlignment="Center"  Kind="ChevronLeft" Width="50" Height="50"/>
+            </Button>
+            <Button x:Name="MoveStop" Grid.Row="1" Grid.Column="1" Background="LightGray" BorderBrush="LightGray" Height="50" Width="50"
+                    ToolTip="Stop" PreviewMouseLeftButtonDown="MoveBtn_Click" PreviewMouseLeftButtonUp="MoveBtn_PreviewMouseLeftButtonUp">
+                <materialDesign:PackIcon HorizontalAlignment="Center" VerticalAlignment="Center"  Kind="Close" Width="50" Height="50" Margin="-10"/>
+            </Button>
+
+            <Button Grid.Row="1" Grid.Column="2" Visibility="{Binding AxisX, Converter={StaticResource Object2VisibilityConverter}}" Background="LightGray" BorderBrush="LightGray" Height="50" Width="50"
+                    ToolTip="X+" PreviewMouseLeftButtonDown="MoveBtn_Click" PreviewMouseLeftButtonUp="MoveBtn_PreviewMouseLeftButtonUp">
+                <materialDesign:PackIcon HorizontalAlignment="Center" VerticalAlignment="Center"  Kind="ChevronRight" Width="50" Height="50"/>
+            </Button>
+            <Button Grid.Row="2" Grid.Column="0" Visibility="{Binding AxisR, Converter={StaticResource Object2VisibilityConverter}}" Background="LightGray" BorderBrush="LightGray" Height="50" Width="50" 
+                    ToolTip="R-" PreviewMouseLeftButtonDown="MoveBtn_Click" PreviewMouseLeftButtonUp="MoveBtn_PreviewMouseLeftButtonUp">
+                <materialDesign:PackIcon HorizontalAlignment="Center" VerticalAlignment="Center"  Kind="ArrowULeftTop" Width="35" Height="35" Margin="-10"/>
+            </Button>
+            <Button Grid.Row="2" Grid.Column="1" Visibility="{Binding AxisY, Converter={StaticResource Object2VisibilityConverter}}" Background="LightGray" BorderBrush="LightGray" Height="50" Width="50"
+                    ToolTip="Y-" PreviewMouseLeftButtonDown="MoveBtn_Click" PreviewMouseLeftButtonUp="MoveBtn_PreviewMouseLeftButtonUp">
+                <materialDesign:PackIcon HorizontalAlignment="Center" VerticalAlignment="Center"  Kind="ChevronDown" Width="50" Height="50" Margin="-10"/>
+            </Button>
+            <Button Grid.Row="2" Grid.Column="2" Visibility="{Binding AxisZ, Converter={StaticResource Object2VisibilityConverter}}" Background="LightGray" BorderBrush="LightGray" Height="50" Width="50"
+                    ToolTip="Z-" PreviewMouseLeftButtonDown="MoveBtn_Click" PreviewMouseLeftButtonUp="MoveBtn_PreviewMouseLeftButtonUp">
+                <materialDesign:PackIcon HorizontalAlignment="Center" VerticalAlignment="Center"  Kind="ChevronDoubleDown" Width="50" Height="50" Margin="-10"/>
+            </Button>
+        </Grid>
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="60"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <!-- the following based on https://material.io/guidelines/components/buttons.html#buttons-toggle-buttons -->
+            <ListBox HorizontalAlignment="Center" Margin=" 5" Style="{StaticResource MaterialDesignToolToggleListBox}"
+                     x:Name="MoveModeSelectedList" SelectedIndex="1">
+                <ListBox.ToolTip>
+                    <StackPanel>
+                        <TextBlock Text="Jog点动" />
+                        <TextBlock Text="相对运动" />
+                        <TextBlock Text="绝对运动" />
+                    </StackPanel>
+                </ListBox.ToolTip>
+                <ListBoxItem Content="点动" />
+                <ListBoxItem Content="相对" />
+                <ListBoxItem Content="绝对" />
+            </ListBox>
+            <Border Grid.Row="1">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=MoveModeSelectedList}" Value="1">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=MoveModeSelectedList}" Value="2">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel  Orientation="Horizontal" HorizontalAlignment="Center">
+                    <Label Margin="5" HorizontalAlignment="Center" VerticalAlignment="Center" Content="速度："/>
+                    <wpfcontrollibrary:MyNumericUpDown x:Name="MoveSpeedNumud" VerticalAlignment="Center" HorizontalContentAlignment="Center"  Width="100"
+                                       Minimum="0.001" Maximum="100" Value="5"  DecimalPlaces="0"></wpfcontrollibrary:MyNumericUpDown>
+                </StackPanel>
+            </Border>
+            <Border Grid.Row="1">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=MoveModeSelectedList}" Value="0">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=MoveModeSelectedList}" Value="2">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel Grid.Row="1" Orientation="Vertical" HorizontalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
+                        <Label Grid.Row="1" Margin="5" HorizontalAlignment="Center" VerticalAlignment="Center" Content="步长："/>
+                        <wpfcontrollibrary:MyNumericUpDown x:Name="MoveStepNumud" VerticalAlignment="Center" HorizontalContentAlignment="Center"  Width="100" 
+                                          Minimum="0.001" Maximum="100" Value="1"  DecimalPlaces="3"></wpfcontrollibrary:MyNumericUpDown>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
+                        <Label Grid.Row="1" Margin="5" HorizontalAlignment="Center" VerticalAlignment="Center" Content="速度："/>
+                        <wpfcontrollibrary:MyNumericUpDown x:Name="MoveStepSpeedNumud" VerticalAlignment="Center" HorizontalContentAlignment="Center"  Width="100" 
+                                      Minimum="0.001" Maximum="100" Value="10"  DecimalPlaces="3"></wpfcontrollibrary:MyNumericUpDown>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+            <Border  Grid.Row="1" >
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Visible"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=MoveModeSelectedList}" Value="0">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding SelectedIndex, ElementName=MoveModeSelectedList}" Value="1">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel Orientation="Vertical">
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
+                        <Label Grid.Row="1" Margin="5" HorizontalAlignment="Center" VerticalAlignment="Center" Content="位置："/>
+                        <wpfcontrollibrary:MyNumericUpDown x:Name="MovePosud" VerticalAlignment="Center" HorizontalContentAlignment="Center"  Width="100" 
+                                           Minimum="-100000" Maximum="100000"  DecimalPlaces="3"></wpfcontrollibrary:MyNumericUpDown>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="5" >
+                        <Label Grid.Row="1" Margin="5" HorizontalAlignment="Center" VerticalAlignment="Center" Content="速度："/>
+                        <wpfcontrollibrary:MyNumericUpDown x:Name="MoveePosSpeedNumud" VerticalAlignment="Center" HorizontalContentAlignment="Center"  Width="100" 
+                                          Minimum="0.001" Maximum="100" Value="10"  DecimalPlaces="3"></wpfcontrollibrary:MyNumericUpDown>
+                    </StackPanel>
+                </StackPanel>
+               
+            </Border>
+            
+        </Grid>
+        <Grid Grid.Column="3">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <StackPanel Grid.Row="0" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
+                <Label Margin="5" HorizontalAlignment="Center" VerticalAlignment="Center" Content="X："/>
+                <wpfcontrollibrary:MyNumericUpDown x:Name="XposNumud"  VerticalAlignment="Center" HorizontalContentAlignment="Center"  Width="100" 
+                                  Minimum="-10000" Maximum="10000" DecimalPlaces="3"  Value="{Binding AxisX.AxisParam.AxisCongigForUser.CurentAbsPos}" IsEnabled="False"></wpfcontrollibrary:MyNumericUpDown>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
+                <Label Margin="5" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Y："/>
+                <wpfcontrollibrary:MyNumericUpDown  x:Name="YposNumud" VerticalAlignment="Center" HorizontalContentAlignment="Center"  Width="100" 
+                                   Minimum="-10000" Maximum="10000"  DecimalPlaces="3"  Value="{Binding AxisY.AxisParam.AxisCongigForUser.CurentAbsPos}"  IsEnabled="False"></wpfcontrollibrary:MyNumericUpDown>
+            </StackPanel>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
+                <Label Margin="5" HorizontalAlignment="Center" VerticalAlignment="Center" Content="Z："/>
+                <wpfcontrollibrary:MyNumericUpDown  x:Name="ZposNumud" VerticalAlignment="Center" HorizontalContentAlignment="Center"  Width="100" 
+                                   Minimum="-10000" Maximum="10000" DecimalPlaces="3" Value="{Binding AxisZ.AxisParam.AxisCongigForUser.CurentAbsPos}"  IsEnabled="False"></wpfcontrollibrary:MyNumericUpDown>
+            </StackPanel>
+            <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
+                <Label Margin="5" HorizontalAlignment="Center" VerticalAlignment="Center" Content="R："/>
+                <wpfcontrollibrary:MyNumericUpDown  x:Name="RposNumud" VerticalAlignment="Center" HorizontalContentAlignment="Center"  Width="100" 
+                        Minimum="-10000" Maximum="10000" DecimalPlaces="3"  Value="{Binding AxisR.AxisParam.AxisCongigForUser.CurentAbsPos}"  IsEnabled="False"></wpfcontrollibrary:MyNumericUpDown>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</hardware:DeviceUIBase>

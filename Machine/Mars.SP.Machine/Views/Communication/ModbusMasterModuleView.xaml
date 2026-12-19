@@ -1,0 +1,29 @@
+﻿<hardware:DemoUIBase
+    x:Class="Mars.SP.Machine.ModbusMasterModuleView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:hardware="clr-namespace:Mars.SP.HardWare;assembly=Mars.SP.HardWare"
+    xmlns:local="clr-namespace:Mars.SP.Machine"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary" xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView"
+    d:DesignHeight="450"
+    d:DesignWidth="800"
+    mc:Ignorable="d">
+    <ScrollViewer Height="600">
+        <Grid DataContext="{Binding Module, RelativeSource={RelativeSource AncestorType=UserControl}}">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition Height="auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <wpfcontrollibrary:ParamDataAndCommandItemCollectionsView ParamDataAndCommandItemCollections="{Binding HardWaresAndParams.ParamDataAndCommands}" />
+            <hardwareview:CommomDeviceSimpleDemoView Grid.Row="1" Device="{Binding ModbusBase }"></hardwareview:CommomDeviceSimpleDemoView>
+            <wpfcontrollibrary:MLogView LogEntries="{Binding Parent.LogEntryCollection}"  Grid.Column="1"  Grid.RowSpan="2"></wpfcontrollibrary:MLogView>
+        </Grid>
+    </ScrollViewer>
+   
+</hardware:DemoUIBase>

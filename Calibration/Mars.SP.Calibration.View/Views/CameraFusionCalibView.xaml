@@ -1,0 +1,116 @@
+﻿<wpfcontrollibrary:MUserControl xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+                                x:Class="Mars.SP.Calibration.View.CameraFusionCalibView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.Calibration.View" xmlns:hardwareview="clr-namespace:Mars.SP.HardwareView;assembly=Mars.SP.HardwareView" xmlns:motioncard="clr-namespace:Mars.SP.HardwareView.MotionCard;assembly=Mars.SP.HardwareView" xmlns:iocardview="clr-namespace:Mars.SP.HardwareView.IOCardView;assembly=Mars.SP.HardwareView" xmlns:views="clr-namespace:Mars.SP.HardwareView.IOCardView.Views;assembly=Mars.SP.HardwareView"
+                                mc:Ignorable="d" 
+              d:DesignHeight="1080" >
+    <Grid  DataContext="{Binding CameraFusionCalib, RelativeSource={RelativeSource AncestorType=UserControl} }">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="700"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <ListBox Style="{StaticResource MaterialDesignChoiceChipPrimaryListBox}"  x:Name="RadioButtonGroupChoiceChipPrimary"
+                     ItemsSource="{Binding CameraExCalibs }"  DisplayMemberPath="Name" SelectedItem="{Binding CurrentCameraExCalib}" >
+            </ListBox>
+            <hardwareview:VisionDemoView x:Name="VisionDemo" Grid.Row="1"
+                             AxisX="{Binding CurrentCameraExCalib.AxisX}"
+                             AxisY="{Binding CurrentCameraExCalib.AxisY}"
+                             AxisZ="{Binding CurrentCameraExCalib.AxisZ}"
+                             AxisR="{Binding CurrentCameraExCalib.AxisR}"
+                             Camera="{Binding CurrentCameraExCalib.Camera}"></hardwareview:VisionDemoView>
+        </Grid>
+        <ScrollViewer Grid.Column="1" MaxHeight="1000" VerticalScrollBarVisibility="Auto">
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                    <RowDefinition Height="auto"/>
+                </Grid.RowDefinitions>
+                <GroupBox Header="硬件参数" Margin="5" Grid.Row="0">
+                    <StackPanel>
+                        <motioncard:AxisAndPosStackPanelView  AxisPosCollection="{Binding CamCalibACenterPoint}" ></motioncard:AxisAndPosStackPanelView>
+                        <motioncard:AxisAndPosStackPanelView  AxisPosCollection="{Binding CamCalibBCenterPoint}" ></motioncard:AxisAndPosStackPanelView>
+                        <motioncard:AxisAndPosStackPanelView  AxisPosCollection="{Binding AttachPoint}" ></motioncard:AxisAndPosStackPanelView>
+                        <views:DeviceComponentListView  Grid.Row="3"  IOBasesCollection="{Binding DeviceComponents}"/>
+                        <wpfcontrollibrary:ParamView  ParamData="{ Binding ZSafePos}" ></wpfcontrollibrary:ParamView>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="动作操作" Margin="5" Grid.Row="1">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <StackPanel Orientation="Horizontal" Grid.Row="0" >
+                            <Button Margin="5" x:Name="ApprochFeatruePointA" Content="源相机逼近特征中心" Click="ApprochFeatruePointA_Click"></Button>
+                            <Button Margin="5" x:Name="ApprochFeatruePointB" Content="目标相机距逼近特征中心" Click="ApprochFeatruePointB_Click"></Button>
+                            <Button Margin="5" x:Name="MoveZSafe_Btn" Content="移动至安全高度" Click="MoveZSafe_Btn_Click"></Button>
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Grid.Row="1" >
+                            <Button Margin="5" x:Name="SuckFilm_Btn" Content="吸取" Click="SuckFilm_Btn_Click"></Button>
+                            <Button Margin="5" x:Name="Attach_Btn" Content="贴附" Click="Attach_Btn_Click"></Button>
+                            <Label Margin="5" Content="吸真空" VerticalAlignment="Center"></Label>
+                            <ToggleButton  Margin="5" x:Name="Suck_Btn" Click="Suck_Btn_Click"></ToggleButton>
+                            <Label Margin="5" Content="破真空" VerticalAlignment="Center"></Label>
+                            <ToggleButton  Margin="5" x:Name="Blow_Btn" Click="Blow_Btn_Click"></ToggleButton>
+                           
+                        </StackPanel>
+                        <StackPanel Orientation="Horizontal" Grid.Row="2" >
+                            <Button Margin="5" x:Name="CameraACalib" Content="源相机9点" Click="CameraACalib_Click"></Button>
+                            <Button Margin="5" x:Name="CameraBCalib" Content="目标相机9点" Click="CameraBCalib_Click"></Button>
+                        </StackPanel>
+                    </Grid>
+                   
+                </GroupBox>
+                <GroupBox Header="标定操作" Grid.Row="2" Margin="5" >
+                    <StackPanel Orientation="Horizontal">
+                        <Button Name="CalibStartBtn"   Content="标定" Click="CalibStartBtn_Click" Margin="5"/>
+                        <Button Name="CalibStopBtn"   Content="停止" Click="CalibStopBtn_Click" Margin="5"/>
+                       
+                        <Button Name="CalibFileSaveBtn"   Content="保存标定文件" Click="CalibFileSaveBtn_Click" Margin="60,5,5,5" />
+                        <Button Name="SaveProcessDataBtn"   Content="保存过程数据" Click="SaveProcessDataBtn_Click" Margin="5" />
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Header="标定结果" Grid.Row="3" Margin="5">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="100"/>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <WrapPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Label Content="标定结果显示:"></Label>
+                            <Label Content="SX"></Label>
+                            <Label Content="{Binding Sx}"></Label>
+                            <Label Content="SY"></Label>
+                            <Label Content="{Binding Sy}"></Label>
+                            <Label Content="Phi"></Label>
+                            <Label Content="{Binding Phi}"></Label>
+                            <Label Content="Tx"></Label>
+                            <Label Content="{Binding Tx}"></Label>
+                            <Label Content="Ty"></Label>
+                            <Label Content="{Binding Ty}"></Label>
+                        </WrapPanel>
+                    </Grid>
+
+                </GroupBox>
+                <wpfcontrollibrary:MyPropertyGrid SelectedObject="{Binding }" IsBrowsableShow="True" Grid.Row="5"></wpfcontrollibrary:MyPropertyGrid>
+                <wpfcontrollibrary:MyPropertyGrid SelectedObject="{Binding SuckerModule}" IsBrowsableShow="True" Grid.Row="6"></wpfcontrollibrary:MyPropertyGrid>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
+</wpfcontrollibrary:MUserControl>

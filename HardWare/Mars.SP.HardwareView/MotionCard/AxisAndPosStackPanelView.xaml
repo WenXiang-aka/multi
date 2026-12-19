@@ -1,0 +1,44 @@
+﻿<UserControl x:Class="Mars.SP.HardwareView.MotionCard.AxisAndPosStackPanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Mars.SP.HardwareView.MotionCard"
+                xmlns:control="clr-namespace:Mars.SP.MControl;assembly=Mars.SP.MControl"
+             xmlns:hc="https://handyorg.github.io/handycontrol" xmlns:wpfcontrollibrary="clr-namespace:Mars.SP.MControl.WPFControlLibrary;assembly=Mars.SP.MControl.WPFControlLibrary"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"  Name="axisuc">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <control:AxisNameConverter x:Key="AxisNameConverter"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <GroupBox Header="{Binding ElementName=axisuc,Path=AxisPosCollection.PosName}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="auto"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            <ItemsControl Grid.Column="0" ItemsSource="{Binding  ElementName=axisuc,Path= AxisPosCollection.AxisList}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"></WrapPanel>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                            <Label  Margin="5"   Content="{Binding AxisName, Converter={StaticResource AxisNameConverter }}" HorizontalAlignment="Left" VerticalAlignment="Center"></Label>
+                            <wpfcontrollibrary:MyNumericUpDown  Margin="5"  DecimalPlaces="3" Minimum="-10000" Maximum="10000" Value="{Binding Pos, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Height="30" 
+                                                Width="80"    VerticalAlignment="Center"  FontSize="12"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button Tag="更新" Margin="10,5,10,5" Content="更新" Click="RefershPosMenuItem_Click"></Button>
+                <Button Tag="移动至" Margin="10,5,10,5"  Content="移动至" Click="MovePosMenuItem_Click"></Button>
+            </StackPanel>
+        </Grid>
+    </GroupBox>
+</UserControl>
